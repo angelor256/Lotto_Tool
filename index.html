@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lotto Winner Report</title>
-<meta name="description" content="Cruce de ganadores de Lotto Pro, Lotto Lux y Destiny Lotto por Account #, con alertas +$100K y exportación a Excel.">
+<meta name="description" content="Winners cross-check for Lotto Pro, Lotto Lux and Destiny Lotto by Account #, with +$100K alerts and Excel export.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -135,7 +135,7 @@ input.s:focus{border-bottom-width:2px}
   <div class="relative max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-12">
     <div class="flex items-center justify-between label"><span>Lotto Department · Daily Winners</span><span id="today" class="mono"></span></div>
     <h1 class="title text-5xl sm:text-7xl mt-12 sm:mt-16">Lotto<br><b>Winner Report</b></h1>
-    <p class="mt-6 max-w-xl text-[15px] leading-relaxed" style="color:var(--mute)">Sube los reportes de Lotto Pro, Lotto Lux y Destiny Lotto. Cruzamos cada <span class="mono">Account #</span>, sumamos lo ganado en las tres plataformas y avisamos al instante si alguien supera <span class="mono">$100,000</span>.</p>
+    <p class="mt-6 max-w-xl text-[15px] leading-relaxed" style="color:var(--mute)">Upload the Lotto Pro, Lotto Lux and Destiny Lotto reports. We match every <span class="mono">Account #</span>, add up what it won across all three platforms and alert you instantly if anyone goes over <span class="mono">$100,000</span>.</p>
   </div>
 </header>
 
@@ -143,8 +143,8 @@ input.s:focus{border-bottom-width:2px}
 
   <!-- UPLOAD -->
   <section>
-    <div class="flex items-end justify-between mb-4"><h2 class="label">01 — Reportes</h2>
-      <button id="resetBtn" class="text-xs underline underline-offset-4" style="color:var(--mute)">Limpiar todo</button></div>
+    <div class="flex items-end justify-between mb-4"><h2 class="label">01 — Reports</h2>
+      <button id="resetBtn" class="text-xs underline underline-offset-4" style="color:var(--mute)">Clear all</button></div>
     <div class="grid md:grid-cols-3 gap-4" id="zones"></div>
     <div id="msgs" class="mt-4 space-y-2"></div>
   </section>
@@ -160,29 +160,29 @@ input.s:focus{border-bottom-width:2px}
 
     <div class="card">
       <div class="p-5 grid lg:grid-cols-[1.2fr_1.6fr_auto] gap-6 items-end hair-b">
-        <div><div class="label mb-2">Buscar Account # o Ticket #</div><input id="q" class="s mono" placeholder="B72966 · 1622590730-1" autocomplete="off"></div>
-        <div><div class="label mb-2">Plataforma</div><div id="chips" class="flex flex-wrap gap-2"></div></div>
+        <div><div class="label mb-2">Search Account # or Ticket #</div><input id="q" class="s mono" placeholder="B72966 · 1622590730-1" autocomplete="off"></div>
+        <div><div class="label mb-2">Platform</div><div id="chips" class="flex flex-wrap gap-2"></div></div>
         <div class="flex gap-2 flex-wrap">
-          <button class="chip" id="fAlert">Solo alertas</button>
-          <button class="chip" id="fMulti">Multi-plataforma</button>
+          <button class="chip" id="fAlert">Alerts only</button>
+          <button class="chip" id="fMulti">Multi-platform</button>
         </div>
       </div>
       <div class="px-5 py-3 flex items-center justify-between hair-b flex-wrap gap-2">
-        <div class="flex gap-2"><button class="chip on" data-view="summary">Vista por cuenta</button><button class="chip" data-view="detail">Vista detallada por ticket</button></div>
-        <div class="flex items-center gap-3"><select id="sortSel" class="chip"><option value="junto">Mayor PO Junto</option><option value="tickets">Más tickets</option><option value="acct">Account # A→Z</option></select><button class="chip" id="expAll">Expandir todo</button></div>
+        <div class="flex gap-2"><button class="chip on" data-view="summary">Account view</button><button class="chip" data-view="detail">Detailed ticket view</button></div>
+        <div class="flex items-center gap-3"><select id="sortSel" class="chip"><option value="junto">Highest Combined PO</option><option value="tickets">Most tickets</option><option value="acct">Account # A→Z</option></select><button class="chip" id="expAll">Expand all</button></div>
         <div id="count" class="label mono"></div>
       </div>
       <div id="cards" class="p-4 sm:p-5 space-y-3 hidden"></div>
       <div class="scroll" id="tblwrap"><table class="t" id="tbl"></table></div>
-      <div id="more" class="p-4 text-center hidden"><button class="btn" id="moreBtn">Mostrar más</button></div>
+      <div id="more" class="p-4 text-center hidden"><button class="btn" id="moreBtn">Show more</button></div>
     </div>
   </section>
 
-  <footer class="label pt-6 hair" style="border:0;border-top:1px solid var(--line)">Los archivos se procesan localmente en tu navegador · nada se sube a ningún servidor</footer>
+  <footer class="label pt-6 hair" style="border:0;border-top:1px solid var(--line)">Files are processed locally in your browser · nothing is uploaded to any server</footer>
 </main>
 
 <!-- WELCOME -->
-<aside id="welcome" class="card rise" role="dialog" aria-label="Bienvenida">
+<aside id="welcome" class="card rise" role="dialog" aria-label="Welcome">
   <div class="p-5">
     <div class="flex items-start gap-4">
       <svg class="float shrink-0" width="54" height="54" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
@@ -191,18 +191,18 @@ input.s:focus{border-bottom-width:2px}
         <path d="M32 33v17" stroke="var(--des)" stroke-linecap="round"/>
       </svg>
       <div>
-        <div class="label mb-1">Hola, equipo Lotto</div>
-        <p class="text-[17px] font-semibold leading-snug">¡Qué alegría tenerlos hoy por aquí, chicos! ✨</p>
-        <p class="text-[13px] mt-2 leading-relaxed" style="color:var(--mute)">Cada cuenta que revisan es una persona esperando una buena noticia. Con calma, buen café y esta herramienta, hoy va a salir todo redondito. ¡Mucha suerte a todos!</p>
+        <div class="label mb-1">Hello, Lotto team</div>
+        <p class="text-[17px] font-semibold leading-snug">So happy to have you all here today, guys! ✨</p>
+        <p class="text-[13px] mt-2 leading-relaxed" style="color:var(--mute)">Every account you review is a person waiting for good news. With calm, good coffee and this tool, everything will go smoothly today. Good luck, everyone!</p>
       </div>
     </div>
     <div class="flex justify-end gap-2 mt-4">
-      <button class="btn" id="wMin">Minimizar</button>
-      <button class="btn solid" id="wGo">¡A trabajar!</button>
+      <button class="btn" id="wMin">Minimize</button>
+      <button class="btn solid" id="wGo">Let’s get to work!</button>
     </div>
   </div>
 </aside>
-<button id="welcomeChip" class="btn solid" title="Mensaje de bienvenida">☘ Hola, equipo</button>
+<button id="welcomeChip" class="btn solid" title="Welcome message">☘ Hello, team</button>
 <div id="toast" class="toast" role="status"></div>
 
 <script>
@@ -279,8 +279,8 @@ async function parseFile(file, pkey){
   const buf = await file.arrayBuffer();
   let wb;
   try { wb = XLSX.read(buf, {type:'array', cellDates:true, raw:/\.csv$/i.test(file.name)?false:undefined}); }
-  catch(e){ throw new Error('No se pudo leer el archivo. ¿Es un .xlsx, .xls o .csv válido?'); }
-  if (!wb.SheetNames.length) throw new Error('El archivo no contiene hojas.');
+  catch(e){ throw new Error('Could not read the file. Is it a valid .xlsx, .xls or .csv?'); }
+  if (!wb.SheetNames.length) throw new Error('The file contains no sheets.');
   let best=null, missingInfo='';
   for (const sn of wb.SheetNames){
     const grid = XLSX.utils.sheet_to_json(wb.Sheets[sn], {header:1, raw:true, defval:null, blankrows:false});
@@ -297,9 +297,9 @@ async function parseFile(file, pkey){
     if (best && !best.partial) break;
   }
   if (!best){
-    throw new Error('No encontré las columnas esperadas (Customer ID, Fecha, Drawing Name, Ticket y Prize). Verifica que subiste el reporte correcto en esta zona.');
+    throw new Error('Expected columns not found (Customer ID, Date, Drawing Name, Ticket and Prize). Please check that you uploaded the right report in this zone.');
   }
-  if (best.partial && (best.partial.includes('acct')||best.partial.includes('prize'))) throw new Error('Faltan columnas obligatorias.');
+  if (best.partial && (best.partial.includes('acct')||best.partial.includes('prize'))) throw new Error('Required columns are missing.');
   const {r,col,grid} = best;
   const rows=[]; let skipped=0, total=0;
   for (let i=r+1;i<grid.length;i++){
@@ -313,7 +313,7 @@ async function parseFile(file, pkey){
       ticket: col.ticket!==undefined ? String(g[col.ticket]??'').trim() : '',
       po });
   }
-  if (!rows.length) throw new Error(total? 'Ninguna fila tenía cuenta y premio válidos.' : 'El archivo está vacío (solo encabezados).');
+  if (!rows.length) throw new Error(total? 'No row had a valid account and prize.' : 'The file is empty (headers only).');
   return { rows, skipped, name:file.name, sheet:best.sn, missing: best.partial||[] };
 }
 
@@ -345,8 +345,8 @@ function buildZones(){
    <label class="card drop lift p-${p.key}" data-k="${p.key}" style="--c:var(--${p.key==='Pro'?'pro':p.key==='Lux'?'lux':'des'})">
      <input type="file" accept=".xlsx,.xls,.csv" class="hidden">
      <div class="flex items-center justify-between"><span class="label">0${i+1}</span><span class="pill p-${p.key}">${p.name}</span></div>
-     <div class="my-5"><div class="text-[15px] font-semibold" data-t>Arrastra el reporte aquí</div>
-       <div class="text-xs mt-1" style="color:var(--mute)" data-s>o haz clic · .xlsx .xls .csv</div></div>
+     <div class="my-5"><div class="text-[15px] font-semibold" data-t>Drop the report here</div>
+       <div class="text-xs mt-1" style="color:var(--mute)" data-s>or click · .xlsx .xls .csv</div></div>
      <div class="bar"></div></label>`).join('');
   document.querySelectorAll('.drop').forEach(z=>{
     const k=z.dataset.k, inp=z.querySelector('input');
@@ -371,18 +371,18 @@ function setMsg(k, text, kind){
   el.innerHTML = `<b>${PNAME[k]}:</b> ${text}`;
 }
 async function load(k,file){
-  zoneState(k,'', 'Procesando…', file.name);
+  zoneState(k,'', 'Processing…', file.name);
   try{
     const res = await parseFile(file,k);
     state.data[k]=res;
-    zoneState(k,'ok', `${res.rows.length.toLocaleString()} ganadores cargados`, file.name);
+    zoneState(k,'ok', `${res.rows.length.toLocaleString()} winners loaded`, file.name);
     const notes=[];
-    if(res.skipped) notes.push(`${res.skipped} fila(s) sin cuenta o premio válido se omitieron.`);
-    if(res.missing.length) notes.push(`No se encontró la columna: ${res.missing.join(', ')}.`);
+    if(res.skipped) notes.push(`${res.skipped} row(s) without a valid account or prize were skipped.`);
+    if(res.missing.length) notes.push(`Column not found: ${res.missing.join(', ')}.`);
     setMsg(k, notes.join(' '), 'warn');
   }catch(e){
     state.data[k]=null;
-    zoneState(k,'err','No se pudo cargar', file.name);
+    zoneState(k,'err','Could not load', file.name);
     setMsg(k, e.message, 'err');
   }
   state.page=1; render();
@@ -402,41 +402,41 @@ function render(){
 }
 function renderStats(){
   const tot=C.accts.reduce((s,a)=>s+a.junto,0), multi=C.accts.filter(a=>a.plats.length>1).length, al=C.accts.filter(a=>a.alert).length;
-  const cells=[['Cuentas',C.accts.length.toLocaleString()],['Tickets ganadores',C.rows.length.toLocaleString()],['En varias plataformas',multi.toLocaleString()],['Premios totales',usd(tot)]];
+  const cells=[['Accounts',C.accts.length.toLocaleString()],['Winning tickets',C.rows.length.toLocaleString()],['On multiple platforms',multi.toLocaleString()],['Total prizes',usd(tot)]];
   $('stats').innerHTML = cells.map(([l,v],i)=>`<div class="card lift p-5 rise" style="animation-delay:${i*70}ms"><div class="label">${l}</div><div class="mono text-2xl mt-3 font-medium">${v}</div></div>`).join('');
 }
 function alertText(a, plat){
   const tk = C.rows.filter(r=>r.acct===a.acct && r.platform===plat);
-  const lines=[`🚨 ALERTA CRÍTICA +$100K`,`Account #: ${a.acct}`,`Plataforma: ${PNAME[plat]}`,`PO Separado (${PNAME[plat]}): ${usd(a[plat])}`,`PO Junto: ${usd(a.junto)}`,`Tickets ganadores:`];
-  tk.forEach(r=>lines.push(`  - Draw: ${r.draw} | Draw Date: ${r.date} | Ticket #: ${r.ticket} | PO Separado: ${usd(r.po)}`));
+  const lines=[`🚨 CRITICAL ALERT +$100K`,`Account #: ${a.acct}`,`Platform: ${PNAME[plat]}`,`Separate PO (${PNAME[plat]}): ${usd(a[plat])}`,`Combined PO: ${usd(a.junto)}`,`Winning tickets:`];
+  tk.forEach(r=>lines.push(`  - Draw: ${r.draw} | Draw Date: ${r.date} | Ticket #: ${r.ticket} | Separate PO: ${usd(r.po)}`));
   return lines.join('\n');
 }
 function renderAlerts(){
   const list=[]; C.accts.filter(a=>a.alert).forEach(a=>a.alertPlats.forEach(p=>list.push([a,p])));
   list.sort((x,y)=>y[0][y[1]]-x[0][x[1]]);
-  if(!list.length){ $('alerts').innerHTML=`<div class="hair px-5 py-3 text-[13px] flex items-center gap-3" style="color:var(--mute)"><span class="dot" style="background:var(--des);margin:0"></span>Sin alertas: ningún cliente superó ${usd(ALERT_THRESHOLD*100)} en una sola plataforma.</div>`; return; }
+  if(!list.length){ $('alerts').innerHTML=`<div class="hair px-5 py-3 text-[13px] flex items-center gap-3" style="color:var(--mute)"><span class="dot" style="background:var(--des);margin:0"></span>No alerts: no customer exceeded ${usd(ALERT_THRESHOLD*100)} on a single platform.</div>`; return; }
   window._alertTexts = list.map(([a,p])=>alertText(a,p));
   $('alerts').innerHTML = `<div class="alertpanel p-5 sm:p-6"><div class="relative">
     <div class="flex items-center gap-3 mb-5 flex-wrap"><span class="pulse"></span>
-      <h3 class="text-lg font-bold tracking-tight" style="color:var(--red)">ALERTAS CRÍTICAS (+$100K)</h3>
-      <span class="text-xs mono" style="color:var(--red-ink)">${list.length} caso(s) — escalar de inmediato</span></div>
+      <h3 class="text-lg font-bold tracking-tight" style="color:var(--red)">CRITICAL ALERTS (+$100K)</h3>
+      <span class="text-xs mono" style="color:var(--red-ink)">${list.length} case(s) — escalate immediately</span></div>
     <div class="grid lg:grid-cols-2 gap-4">${list.map(([a,p],i)=>{
       const tk=C.rows.filter(r=>r.acct===a.acct&&r.platform===p).sort((x,y)=>y.po-x.po);
       return `<div class="acard p-5">
         <div class="flex justify-between items-start gap-3"><div><div class="k">Account #</div><div class="mono text-2xl font-semibold">${esc(a.acct)}</div></div>
           <span class="pill p-${p}" style="--c:var(--red)">${PNAME[p]}</span></div>
         <div class="grid grid-cols-2 gap-4 mt-4">
-          <div><div class="k">PO Separado · ${PNAME[p]}</div><div class="mono text-xl font-semibold">${usd(a[p])}</div></div>
-          <div><div class="k">PO Junto</div><div class="mono text-xl font-semibold">${usd(a.junto)}</div></div></div>
-        <div class="mt-4 overflow-auto" style="max-height:170px"><table class="w-full text-[12px]"><thead><tr class="k text-left"><th class="k py-1 font-semibold">Draw</th><th class="k font-semibold">Draw Date</th><th class="k font-semibold">Ticket #</th><th class="k text-right font-semibold">PO Sep.</th></tr></thead><tbody>
+          <div><div class="k">Separate PO · ${PNAME[p]}</div><div class="mono text-xl font-semibold">${usd(a[p])}</div></div>
+          <div><div class="k">Combined PO</div><div class="mono text-xl font-semibold">${usd(a.junto)}</div></div></div>
+        <div class="mt-4 overflow-auto" style="max-height:170px"><table class="w-full text-[12px]"><thead><tr class="k text-left"><th class="k py-1 font-semibold">Draw</th><th class="k font-semibold">Draw Date</th><th class="k font-semibold">Ticket #</th><th class="k text-right font-semibold">Sep. PO</th></tr></thead><tbody>
           ${tk.map(r=>`<tr style="border-top:1px solid color-mix(in srgb,var(--red) 25%,transparent)"><td class="py-1.5 pr-2">${esc(r.draw)}</td><td class="mono pr-2">${esc(r.date)}</td><td class="mono pr-2">${esc(r.ticket)}</td><td class="mono text-right font-semibold">${usd(r.po)}</td></tr>`).join('')}</tbody></table></div>
-        <button class="btn red mt-4 w-full" data-copy="${i}">Copiar datos de alerta</button></div>`;}).join('')}</div></div></div>`;
+        <button class="btn red mt-4 w-full" data-copy="${i}">Copy alert data</button></div>`;}).join('')}</div></div></div>`;
   $('alerts').querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyText(window._alertTexts[b.dataset.copy]));
 }
 async function copyText(t){
   try{ await navigator.clipboard.writeText(t); }
   catch{ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy')}catch{} ta.remove(); }
-  toast('Datos de alerta copiados ✓');
+  toast('Alert data copied ✓');
 }
 function renderChips(){
   const opts=[['all','Todas'],...PLATFORMS.filter(p=>state.data[p.key]).map(p=>[p.key,p.name])];
@@ -479,16 +479,16 @@ function renderCards(rows){
       <button class="acct-h" aria-expanded="${open}">
         <div class="ring" style="background:conic-gradient(${ring})"><span class="mono">${a.plats.length}</span></div>
         <div><div class="label">Account #</div><div class="mono text-xl font-semibold tracking-tight">${esc(a.acct)}</div>
-          <div class="text-[11.5px]" style="color:var(--mute)">${a.tickets} ticket${a.tickets>1?'s':''} · ${a.plats.length} plataforma${a.plats.length>1?'s':''}</div></div>
+          <div class="text-[11.5px]" style="color:var(--mute)">${a.tickets} ticket${a.tickets>1?'s':''} · ${a.plats.length} platform${a.plats.length>1?'s':''}</div></div>
         <div class="pchips">${chips}</div>
-        <div class="text-right"><div class="label">PO Junto</div><div class="mono text-xl font-bold" style="${a.alert?'color:var(--red)':''}">${usd(a.junto)}</div>${a.alert?'<div class="text-[11px] font-bold" style="color:var(--red)">⚠ +$100K</div>':''}</div>
+        <div class="text-right"><div class="label">Combined PO</div><div class="mono text-xl font-bold" style="${a.alert?'color:var(--red)':''}">${usd(a.junto)}</div>${a.alert?'<div class="text-[11px] font-bold" style="color:var(--red)">⚠ +$100K</div>':''}</div>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <div class="acct-b"><div><div class="cols">${cols}</div></div></div></article>`;}).join('')
-    : `<div class="text-center py-10" style="color:var(--mute)">Sin resultados para este filtro.</div>`;
+    : `<div class="text-center py-10" style="color:var(--mute)">No results for this filter.</div>`;
   $('cards').querySelectorAll('.acct-h').forEach(b=>b.onclick=()=>{const art=b.parentElement,k=art.dataset.a;
     const o=!art.classList.contains('open'); art.classList.toggle('open',o); b.setAttribute('aria-expanded',o); o?openSet.add(k):openSet.delete(k);});
-  $('count').textContent=`${shown.length.toLocaleString()} / ${rows.length.toLocaleString()} cuentas`;
+  $('count').textContent=`${shown.length.toLocaleString()} / ${rows.length.toLocaleString()} accounts`;
   $('more').classList.toggle('hidden',shown.length>=rows.length);
 }
 function renderTable(){
@@ -498,17 +498,17 @@ function renderTable(){
   if(!det) return renderCards(rows);
   const shown=rows.slice(0,state.page*PAGE);
   const cols = det
-    ? [['acct','Account #'],['platform','Plataforma'],['draw','Draw'],['date','Draw Date'],['ticket','Ticket #'],['po','PO Separado','r'],['junto','PO Junto','r']]
-    : [['acct','Account #'],['Pro','Lotto Pro','r'],['Lux','Lotto Lux','r'],['Dest','Destiny Lotto','r'],['junto','PO Junto','r'],['tickets','Tickets','r'],['alert','Estado']];
+    ? [['acct','Account #'],['platform','Platform'],['draw','Draw'],['date','Draw Date'],['ticket','Ticket #'],['po','Separate PO','r'],['junto','Combined PO','r']]
+    : [['acct','Account #'],['Pro','Lotto Pro','r'],['Lux','Lotto Lux','r'],['Dest','Destiny Lotto','r'],['junto','Combined PO','r'],['tickets','Tickets','r'],['alert','Status']];
   const arrow=k=>state.sort.k===k?(state.sort.d>0?' ↑':' ↓'):'';
   let h=`<thead><tr>${cols.map(([k,n,c])=>`<th data-k="${k}" class="${c||''}">${n}${arrow(k)}</th>`).join('')}</tr></thead><tbody>`;
-  if(!shown.length) h+=`<tr><td colspan="${cols.length}" class="text-center py-10" style="color:var(--mute)">Sin resultados para este filtro.</td></tr>`;
+  if(!shown.length) h+=`<tr><td colspan="${cols.length}" class="text-center py-10" style="color:var(--mute)">No results for this filter.</td></tr>`;
   if(det) h+=shown.map(r=>`<tr class="${r.alert?'alert':''}"><td class="mono font-medium">${esc(r.acct)}</td><td><span class="pill p-${r.platform}" ${r.alert?'style="--c:var(--red)"':''}>${PNAME[r.platform]}</span></td><td>${esc(r.draw)}</td><td class="mono">${esc(r.date)}</td><td class="mono">${esc(r.ticket)}</td><td class="mono r">${usd(r.po)}${r.alert?' ⚠':''}</td><td class="mono r font-semibold">${usd(r.junto)}</td></tr>`).join('');
   else h+=shown.map(a=>{const cell=p=>a[p]>0?usd(a[p]):`<span style="color:var(--mute)">—</span>`;
-    return `<tr class="${a.alert?'alert':''}"><td class="mono font-medium">${esc(a.acct)}</td><td class="mono r">${cell('Pro')}</td><td class="mono r">${cell('Lux')}</td><td class="mono r">${cell('Dest')}</td><td class="mono r font-semibold">${usd(a.junto)}</td><td class="mono r">${a.tickets}</td><td>${a.alert?`<b>⚠ +$100K · ${a.alertPlats.map(p=>PNAME[p]).join(', ')}</b>`:a.plats.length>1?`${a.plats.length} plataformas`:'—'}</td></tr>`;}).join('');
+    return `<tr class="${a.alert?'alert':''}"><td class="mono font-medium">${esc(a.acct)}</td><td class="mono r">${cell('Pro')}</td><td class="mono r">${cell('Lux')}</td><td class="mono r">${cell('Dest')}</td><td class="mono r font-semibold">${usd(a.junto)}</td><td class="mono r">${a.tickets}</td><td>${a.alert?`<b>⚠ +$100K · ${a.alertPlats.map(p=>PNAME[p]).join(', ')}</b>`:a.plats.length>1?`${a.plats.length} platforms`:'—'}</td></tr>`;}).join('');
   $('tbl').innerHTML=h+'</tbody>';
   $('tbl').querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k; state.sort = state.sort.k===k?{k,d:-state.sort.d}:{k,d:['acct','platform','draw','ticket'].includes(k)?1:-1}; state.page=1; renderTable();});
-  $('count').textContent=`${shown.length.toLocaleString()} / ${rows.length.toLocaleString()} ${det?'tickets':'cuentas'}`;
+  $('count').textContent=`${shown.length.toLocaleString()} / ${rows.length.toLocaleString()} ${det?'tickets':'accounts'}`;
   $('more').classList.toggle('hidden',shown.length>=rows.length);
 }
 
@@ -516,7 +516,7 @@ function renderTable(){
    EXCEL EXPORT (ExcelJS)
    ========================================================= */
 async function exportXlsx(){
-  if(!C||!window.ExcelJS) return toast('ExcelJS no está disponible (revisa tu conexión).');
+  if(!C||!window.ExcelJS) return toast('ExcelJS is not available (check your connection).');
   const wb=new ExcelJS.Workbook(); wb.creator='Lotto Winner Report'; wb.created=new Date();
   const INK='FF1E1B3A', INDIGO='FF4F46E5', PINK='FFE0457B', LAV='FFEEEBFF', CREAM='FFFBF6EE', WHITE='FFFFFFFF', MUTE='FF6B6886';
   const PC={Pro:{c:'FF4F46E5',bg:'FFE9E7FD'},Lux:{c:'FFC25E00',bg:'FFFDEBD6'},Dest:{c:'FF0B7F6E',bg:'FFDDF4EF'}};
@@ -525,7 +525,7 @@ async function exportXlsx(){
   const fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
   const line=(c='FFE3E1EE',st='thin')=>({style:st,color:{argb:c}});
   const money=(c)=>c/100;
-  const now=new Date(), stamp=now.toLocaleString('es',{dateStyle:'long',timeStyle:'short'});
+  const now=new Date(), stamp=now.toLocaleString('en-US',{dateStyle:'long',timeStyle:'short'});
   const totalAll=C.accts.reduce((s,a)=>s+a.junto,0), nAlert=C.accts.filter(a=>a.alert).length;
 
   /* banner de título + tarjetas KPI (filas 1-4), devuelve la fila del encabezado de tabla */
@@ -563,11 +563,11 @@ async function exportXlsx(){
 
   /* ---------- HOJA 1: Detalle General ---------- */
   {
-    const cols=[{h:'Account #',w:15},{h:'Plataforma',w:17},{h:'Draw',w:28},{h:'Draw Date',w:23},{h:'Ticket #',w:22},{h:'PO Separado',w:17,cur:1},{h:'PO Junto',w:17,cur:1}];
-    const ws=wb.addWorksheet('Detalle General',{properties:{tabColor:{argb:INDIGO}}});
+    const cols=[{h:'Account #',w:15},{h:'Platform',w:17},{h:'Draw',w:28},{h:'Draw Date',w:23},{h:'Ticket #',w:22},{h:'Separate PO',w:17,cur:1},{h:'Combined PO',w:17,cur:1}];
+    const ws=wb.addWorksheet('General Detail',{properties:{tabColor:{argb:INDIGO}}});
     setW(ws,cols);
-    const hr=banner(ws,7,'Lotto Winner Report',`Detalle de ganadores por ticket · generado ${stamp}`,
-      [['Cuentas',C.accts.length,INDIGO,'#,##0'],['Tickets',C.rows.length,INDIGO,'#,##0'],['Premios totales',money(totalAll),'FF0B7F6E',CUR],['Alertas +$100K',nAlert,nAlert?RED:MUTE,'#,##0']]);
+    const hr=banner(ws,7,'Lotto Winner Report',`Winners detail by ticket · generated ${stamp}`,
+      [['Accounts',C.accts.length,INDIGO,'#,##0'],['Tickets',C.rows.length,INDIGO,'#,##0'],['Total prizes',money(totalAll),'FF0B7F6E',CUR],['Alerts +$100K',nAlert,nAlert?RED:MUTE,'#,##0']]);
     header(ws,hr,cols);
     const sorted=[...C.rows].sort((a,b)=>b.junto-a.junto||a.acct.localeCompare(b.acct)||PLATFORMS.findIndex(p=>p.key===a.platform)-PLATFORMS.findIndex(p=>p.key===b.platform)||b.po-a.po);
     let prev=null, band=0, rn=hr;
@@ -583,7 +583,7 @@ async function exportXlsx(){
       });
       const pc=row.getCell(2); if(!r.alert){ pc.fill=fill(PC[r.platform].bg); pc.font={name:'Calibri',size:11,bold:true,color:{argb:PC[r.platform].c}}; }
       row.getCell(1).border={...row.getCell(1).border,left:{style:'thick',color:{argb:r.alert?RED:PC[r.platform].c}}};
-      if(!newAcct){ row.getCell(7).font={...row.getCell(7).font,color:{argb:r.alert?RED_INK:'FFA9A6C2'},bold:false}; } // PO Junto atenuado en filas repetidas
+      if(!newAcct){ row.getCell(7).font={...row.getCell(7).font,color:{argb:r.alert?RED_INK:'FFA9A6C2'},bold:false}; } // Combined PO atenuado en filas repetidas
     }
     ws.autoFilter={from:{row:hr,column:1},to:{row:rn,column:7}};
     ws.views=[{showGridLines:false,state:'frozen',ySplit:hr,xSplit:1}]; page(ws); ws.pageSetup.printTitlesRow=`${hr}:${hr}`;
@@ -591,16 +591,16 @@ async function exportXlsx(){
 
   /* ---------- HOJA 2: Resumen por Cuenta ---------- */
   {
-    const cols=[{h:'Account #',w:16},{h:'Lotto Pro PO',w:18,cur:1},{h:'Lotto Lux PO',w:18,cur:1},{h:'Destiny Lotto PO',w:19,cur:1},{h:'PO Junto',w:19,cur:1},{h:'Tickets',w:10},{h:'Estado de alerta',w:36}];
-    const ws=wb.addWorksheet('Resumen por Cuenta',{properties:{tabColor:{argb:'FFE0457B'}}});
+    const cols=[{h:'Account #',w:16},{h:'Lotto Pro PO',w:18,cur:1},{h:'Lotto Lux PO',w:18,cur:1},{h:'Destiny Lotto PO',w:19,cur:1},{h:'Combined PO',w:19,cur:1},{h:'Tickets',w:10},{h:'Alert status',w:36}];
+    const ws=wb.addWorksheet('Account Summary',{properties:{tabColor:{argb:'FFE0457B'}}});
     setW(ws,cols);
     const tp=k=>C.accts.reduce((s,a)=>s+a[k],0);
-    const hr=banner(ws,7,'Resumen por Cuenta','Una fila por Account # · Lotto Pro + Lotto Lux + Destiny Lotto = PO Junto',
-      [['Lotto Pro',money(tp('Pro')),PC.Pro.c,CUR],['Lotto Lux',money(tp('Lux')),PC.Lux.c,CUR],['Destiny Lotto',money(tp('Dest')),PC.Dest.c,CUR],['Total PO Junto',money(totalAll),INK,CUR]]);
+    const hr=banner(ws,7,'Account Summary','One row per Account # · Lotto Pro + Lotto Lux + Destiny Lotto = Combined PO',
+      [['Lotto Pro',money(tp('Pro')),PC.Pro.c,CUR],['Lotto Lux',money(tp('Lux')),PC.Lux.c,CUR],['Destiny Lotto',money(tp('Dest')),PC.Dest.c,CUR],['Total Combined PO',money(totalAll),INK,CUR]]);
     header(ws,hr,cols,[INK,PC.Pro.c,PC.Lux.c,PC.Dest.c,INK,INK,INK]);
     const accts=[...C.accts].sort((a,b)=>b.junto-a.junto||a.acct.localeCompare(b.acct));
     accts.forEach((a,idx)=>{
-      const row=ws.addRow([a.acct,money(a.Pro),money(a.Lux),money(a.Dest),money(a.junto),a.tickets,a.alert?'⚠ ALERTA +$100K · '+a.alertPlats.map(p=>PNAME[p]).join(', '):(a.plats.length>1?`${a.plats.length} plataformas`:'Sin alerta')]); row.height=22;
+      const row=ws.addRow([a.acct,money(a.Pro),money(a.Lux),money(a.Dest),money(a.junto),a.tickets,a.alert?'⚠ ALERT +$100K · '+a.alertPlats.map(p=>PNAME[p]).join(', '):(a.plats.length>1?`${a.plats.length} platforms`:'No alert')]); row.height=22;
       const base=a.alert?RED_BG:(idx%2?'FFF6F4FC':WHITE);
       row.eachCell({includeEmpty:true},(c,i)=>{ c.fill=fill(base); c.border={bottom:line('FFEAE8F3')};
         c.alignment={vertical:'middle',indent:1,horizontal:(i>=2&&i<=6)?'right':'left'};
@@ -619,14 +619,14 @@ async function exportXlsx(){
 
   /* ---------- HOJA 3: Alertas +100K ---------- */
   {
-    const cols=[{h:'Account #',w:16},{h:'Plataforma',w:17},{h:'Draw',w:28},{h:'Draw Date',w:23},{h:'Ticket #',w:22},{h:'PO Separado',w:17,cur:1},{h:'PO Junto',w:17,cur:1}];
-    const ws=wb.addWorksheet('Alertas +100K',{properties:{tabColor:{argb:RED}}});
+    const cols=[{h:'Account #',w:16},{h:'Platform',w:17},{h:'Draw',w:28},{h:'Draw Date',w:23},{h:'Ticket #',w:22},{h:'Separate PO',w:17,cur:1},{h:'Combined PO',w:17,cur:1}];
+    const ws=wb.addWorksheet('Alerts +100K',{properties:{tabColor:{argb:RED}}});
     setW(ws,cols);
     const al=C.rows.filter(r=>r.alert).sort((a,b)=>b.junto-a.junto||a.acct.localeCompare(b.acct)||b.po-a.po);
-    const hr=banner(ws,7,'⚠ Alertas Críticas +$100K','Clientes que superaron $100,000 en una sola plataforma · escalar de inmediato',
-      [['PO Junto máx.',al.length?money(Math.max(...al.map(r=>r.junto))):0,RED,CUR],['Casos',[...new Set(al.map(r=>r.acct+r.platform))].length,RED,'#,##0'],['Cuentas',[...new Set(al.map(r=>r.acct))].length,RED,'#,##0'],['Tickets',al.length,RED,'#,##0']],RED);
+    const hr=banner(ws,7,'⚠ Critical Alerts +$100K','Customers who exceeded $100,000 on a single platform · escalate immediately',
+      [['Max Combined PO',al.length?money(Math.max(...al.map(r=>r.junto))):0,RED,CUR],['Cases',[...new Set(al.map(r=>r.acct+r.platform))].length,RED,'#,##0'],['Accounts',[...new Set(al.map(r=>r.acct))].length,RED,'#,##0'],['Tickets',al.length,RED,'#,##0']],RED);
     header(ws,hr,cols,Array(7).fill(RED_INK));
-    if(!al.length){ ws.mergeCells(hr+1,1,hr+1,7); const c=ws.getCell(hr+1,1); c.value='✓ Sin casos: ningún cliente superó $100,000 en una sola plataforma.'; c.font={name:'Calibri',size:12,italic:true,color:{argb:'FF0B7F6E'}}; c.alignment={vertical:'middle',indent:1}; ws.getRow(hr+1).height=32; }
+    if(!al.length){ ws.mergeCells(hr+1,1,hr+1,7); const c=ws.getCell(hr+1,1); c.value='✓ No cases: no customer exceeded $100,000 on a single platform.'; c.font={name:'Calibri',size:12,italic:true,color:{argb:'FF0B7F6E'}}; c.alignment={vertical:'middle',indent:1}; ws.getRow(hr+1).height=32; }
     al.forEach(r=>{ const row=ws.addRow([r.acct,PNAME[r.platform],r.draw,r.date,r.ticket,money(r.po),money(r.junto)]); row.height=22;
       row.eachCell({includeEmpty:true},(c,i)=>{ c.fill=fill(RED_BG); c.border={bottom:line('FFF3B8C2')}; c.alignment={vertical:'middle',indent:1,horizontal:i>=6?'right':'left'};
         c.font={name:(i===1||i===5||i>=6)?'Consolas':'Calibri',size:11,bold:true,color:{argb:RED_INK}}; if(i>=6)c.numFmt=CUR; });
@@ -640,7 +640,7 @@ async function exportXlsx(){
   const a=document.createElement('a'); const d=new Date();
   a.href=url; a.download=`Lotto_Winner_Report_${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.xlsx`;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),2000);
-  toast('Excel descargado ✓');
+  toast('Excel downloaded ✓');
 }
 
 /* =========================================================
@@ -656,10 +656,10 @@ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
 $('moreBtn').onclick=()=>{state.page++;renderTable();};
 $('sortSel').onchange=e=>{const k=e.target.value; state.sort={k,d:k==='acct'?1:-1}; state.page=1; renderTable();};
 $('expAll').onclick=()=>{ const f=filtered(), all=f.slice(0,state.page*CPAGE); const allOpen=all.every(a=>openSet.has(a.acct));
-  all.forEach(a=>allOpen?openSet.delete(a.acct):openSet.add(a.acct)); $('expAll').textContent=allOpen?'Expandir todo':'Contraer todo'; renderTable(); };
-$('exportBtn').onclick=()=>exportXlsx().catch(e=>toast('Error al exportar: '+e.message));
+  all.forEach(a=>allOpen?openSet.delete(a.acct):openSet.add(a.acct)); $('expAll').textContent=allOpen?'Expand all':'Collapse all'; renderTable(); };
+$('exportBtn').onclick=()=>exportXlsx().catch(e=>toast('Export error: '+e.message));
 $('resetBtn').onclick=()=>{ state.data={Pro:null,Lux:null,Dest:null}; $('msgs').innerHTML=''; buildZones(); render(); };
-$('today').textContent=new Date().toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('today').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 
 /* welcome */
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
