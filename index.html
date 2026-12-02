@@ -402,7 +402,7 @@ function render(){
 }
 function renderStats(){
   const tot=C.accts.reduce((s,a)=>s+a.junto,0), multi=C.accts.filter(a=>a.plats.length>1).length, al=C.accts.filter(a=>a.alert).length;
-  const cells=[['Cuentas ganadoras',C.accts.length.toLocaleString()],['Tickets ganadores',C.rows.length.toLocaleString()],['En varias plataformas',multi.toLocaleString()],['Premios totales',usd(tot)]];
+  const cells=[['Cuentas',C.accts.length.toLocaleString()],['Tickets ganadores',C.rows.length.toLocaleString()],['En varias plataformas',multi.toLocaleString()],['Premios totales',usd(tot)]];
   $('stats').innerHTML = cells.map(([l,v],i)=>`<div class="card lift p-5 rise" style="animation-delay:${i*70}ms"><div class="label">${l}</div><div class="mono text-2xl mt-3 font-medium">${v}</div></div>`).join('');
 }
 function alertText(a, plat){
@@ -518,44 +518,127 @@ function renderTable(){
 async function exportXlsx(){
   if(!C||!window.ExcelJS) return toast('ExcelJS no está disponible (revisa tu conexión).');
   const wb=new ExcelJS.Workbook(); wb.creator='Lotto Winner Report'; wb.created=new Date();
-  const HEAD={font:{bold:true,color:{argb:'FFFFFFFF'},name:'Calibri',size:11},fill:{type:'pattern',pattern:'solid',fgColor:{argb:'FF15151B'}},alignment:{vertical:'middle',horizontal:'center'}};
-  const CUR='$#,##0.00', thin={style:'thin',color:{argb:'FFD9D9DF'}}, border={top:thin,bottom:thin,left:thin,right:thin};
-  const RED={fill:{type:'pattern',pattern:'solid',fgColor:{argb:'FFFDE2E6'}},font:{color:{argb:'FF8F0A20'},name:'Calibri',size:11}};
-  const redAlert = {fill:RED.fill,font:{...RED.font,bold:true}};
-  function sheet(name,cols,rows,opts={}){
-    const ws=wb.addWorksheet(name,{views:[{state:'frozen',ySplit:1}],properties:{tabColor:{argb:opts.tab||'FF15151B'}}});
-    ws.columns=cols.map(c=>({header:c.h,key:c.k,width:c.w}));
-    const hr=ws.getRow(1); hr.height=26; hr.eachCell(c=>{Object.assign(c,HEAD); c.border=border;});
-    rows.forEach(r=>{
-      const row=ws.addRow(r.v);
-      row.eachCell({includeEmpty:true},(c,i)=>{ c.border=border; c.font={name:'Calibri',size:11}; c.alignment={vertical:'middle'};
-        const col=cols[i-1]; if(col&&col.cur){c.numFmt=CUR;c.alignment={horizontal:'right',vertical:'middle'};}
-        if(col&&col.mono) c.font={name:'Consolas',size:11};
-        if(r.alert){ c.fill=RED.fill; c.font={...c.font,color:RED.font.color,bold:true}; } });
-    });
-    ws.autoFilter={from:{row:1,column:1},to:{row:1,column:cols.length}};
-    return ws;
+  const INK='FF1E1B3A', INDIGO='FF4F46E5', PINK='FFE0457B', LAV='FFEEEBFF', CREAM='FFFBF6EE', WHITE='FFFFFFFF', MUTE='FF6B6886';
+  const PC={Pro:{c:'FF4F46E5',bg:'FFE9E7FD'},Lux:{c:'FFC25E00',bg:'FFFDEBD6'},Dest:{c:'FF0B7F6E',bg:'FFDDF4EF'}};
+  const RED_BG='FFFDE2E6', RED_INK='FF8F0A20', RED='FFD6143A';
+  const CUR='$#,##0.00', CURZ='$#,##0.00;-$#,##0.00;"—"';
+  const fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
+  const line=(c='FFE3E1EE',st='thin')=>({style:st,color:{argb:c}});
+  const money=(c)=>c/100;
+  const now=new Date(), stamp=now.toLocaleString('es',{dateStyle:'long',timeStyle:'short'});
+  const totalAll=C.accts.reduce((s,a)=>s+a.junto,0), nAlert=C.accts.filter(a=>a.alert).length;
+
+  /* banner de título + tarjetas KPI (filas 1-4), devuelve la fila del encabezado de tabla */
+  function banner(ws,ncol,title,sub,kpis,color=INDIGO){
+    ws.views=[{showGridLines:false}];
+    ws.mergeCells(1,1,1,ncol); const t=ws.getCell(1,1); t.value=title;
+    t.font={name:'Calibri',size:22,bold:true,color:{argb:WHITE}}; t.alignment={vertical:'middle',indent:1}; ws.getRow(1).height=42;
+    ws.mergeCells(2,1,2,ncol); const s=ws.getCell(2,1); s.value=sub;
+    s.font={name:'Calibri',size:10.5,italic:true,color:{argb:'FFE6E3FF'}}; s.alignment={vertical:'middle',indent:1}; ws.getRow(2).height=20;
+    for(let c=1;c<=ncol;c++){ ws.getCell(1,c).fill=fill(color); ws.getCell(2,c).fill=fill(color); }
+    // acento rosa fino
+    for(let c=1;c<=ncol;c++) ws.getCell(3,c).fill=fill(PINK); ws.getRow(3).height=3;
+    // KPIs: etiqueta (fila 4) y valor (fila 5), repartidos sobre las columnas
+    const base=Math.floor(ncol/kpis.length), rem=ncol-base*kpis.length; let cur=1;
+    kpis.forEach((k,i)=>{ const sp=base+(i<rem?1:0), c1=cur, c2=cur+sp-1; cur=c2+1;
+      if(c2>c1){ws.mergeCells(4,c1,4,c2);ws.mergeCells(5,c1,5,c2);}
+      const l=ws.getCell(4,c1), v=ws.getCell(5,c1); l.value=k[0].toUpperCase(); v.value=k[1];
+      l.font={name:'Calibri',size:9,bold:true,color:{argb:MUTE}}; v.font={name:'Consolas',size:16,bold:true,color:{argb:k[2]||INK}};
+      if(k[3]) v.numFmt=k[3];
+      l.alignment={indent:1,vertical:'bottom'}; v.alignment={horizontal:'left',indent:1,vertical:'middle'};
+      for(let c=c1;c<=c2;c++){ for(const r of [4,5]){ const cell=ws.getCell(r,c); cell.fill=fill(LAV); } } });
+    ws.getRow(4).height=18; ws.getRow(5).height=30; ws.getRow(6).height=8;
+    return 7;
   }
-  const sorted=[...C.rows].sort((a,b)=>b.junto-a.junto||a.acct.localeCompare(b.acct)||b.po-a.po);
-  sheet('Detalle General',[
-    {h:'Account #',k:'a',w:14,mono:1},{h:'Plataforma',k:'p',w:16},{h:'Draw',k:'d',w:26},{h:'Draw Date',k:'dd',w:22},
-    {h:'Ticket #',k:'t',w:20,mono:1},{h:'PO Separado',k:'po',w:16,cur:1},{h:'PO Junto',k:'pj',w:16,cur:1}],
-    sorted.map(r=>({alert:r.alert,v:[r.acct,PNAME[r.platform],r.draw,r.date,r.ticket,r.po/100,r.junto/100]})));
-  const accts=[...C.accts].sort((a,b)=>b.junto-a.junto||a.acct.localeCompare(b.acct));
-  sheet('Resumen por Cuenta',[
-    {h:'Account #',k:'a',w:14,mono:1},{h:'Lotto Pro PO',k:'1',w:16,cur:1},{h:'Lotto Lux PO',k:'2',w:16,cur:1},{h:'Destiny Lotto PO',k:'3',w:18,cur:1},
-    {h:'PO Junto',k:'j',w:16,cur:1},{h:'Estado de alerta',k:'s',w:34}],
-    accts.map(a=>({alert:a.alert,v:[a.acct,a.Pro/100,a.Lux/100,a.Dest/100,a.junto/100,a.alert?'ALERTA +$100K · '+a.alertPlats.map(p=>PNAME[p]).join(', '):'Sin alerta']})));
-  const al=sorted.filter(r=>r.alert);
-  const ws3=sheet('Alertas +100K',[
-    {h:'Account #',k:'a',w:14,mono:1},{h:'Plataforma',k:'p',w:16},{h:'Draw',k:'d',w:26},{h:'Draw Date',k:'dd',w:22},
-    {h:'Ticket #',k:'t',w:20,mono:1},{h:'PO Separado',k:'po',w:16,cur:1},{h:'PO Junto',k:'pj',w:16,cur:1}],
-    al.map(r=>({alert:true,v:[r.acct,PNAME[r.platform],r.draw,r.date,r.ticket,r.po/100,r.junto/100]})),{tab:'FFC8102E'});
-  if(!al.length){ const r=ws3.addRow(['Sin casos: ningún cliente superó $100,000 en una sola plataforma.']); ws3.mergeCells(r.number,1,r.number,7); r.getCell(1).font={italic:true,color:{argb:'FF6F6F7A'}}; ws3.autoFilter=null; }
+  function header(ws,row,cols,colors){
+    const r=ws.getRow(row); r.height=28;
+    cols.forEach((c,i)=>{ const cell=r.getCell(i+1); cell.value=c.h;
+      cell.font={name:'Calibri',size:11,bold:true,color:{argb:WHITE}};
+      cell.fill=fill((colors&&colors[i])||INK);
+      cell.alignment={vertical:'middle',horizontal:c.cur?'right':'left',indent:1};
+      cell.border={bottom:line(PINK,'medium')}; });
+  }
+  const setW=(ws,cols)=>cols.forEach((c,i)=>ws.getColumn(i+1).width=c.w);
+  const page=ws=>{ws.pageSetup={orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2}};};
+
+  /* ---------- HOJA 1: Detalle General ---------- */
+  {
+    const cols=[{h:'Account #',w:15},{h:'Plataforma',w:17},{h:'Draw',w:28},{h:'Draw Date',w:23},{h:'Ticket #',w:22},{h:'PO Separado',w:17,cur:1},{h:'PO Junto',w:17,cur:1}];
+    const ws=wb.addWorksheet('Detalle General',{properties:{tabColor:{argb:INDIGO}}});
+    setW(ws,cols);
+    const hr=banner(ws,7,'Lotto Winner Report',`Detalle de ganadores por ticket · generado ${stamp}`,
+      [['Cuentas',C.accts.length,INDIGO,'#,##0'],['Tickets',C.rows.length,INDIGO,'#,##0'],['Premios totales',money(totalAll),'FF0B7F6E',CUR],['Alertas +$100K',nAlert,nAlert?RED:MUTE,'#,##0']]);
+    header(ws,hr,cols);
+    const sorted=[...C.rows].sort((a,b)=>b.junto-a.junto||a.acct.localeCompare(b.acct)||PLATFORMS.findIndex(p=>p.key===a.platform)-PLATFORMS.findIndex(p=>p.key===b.platform)||b.po-a.po);
+    let prev=null, band=0, rn=hr;
+    for(const r of sorted){
+      const newAcct=r.acct!==prev; if(newAcct){band++;prev=r.acct;}
+      const row=ws.addRow([r.acct,PNAME[r.platform],r.draw,r.date,r.ticket,money(r.po),money(r.junto)]); rn=row.number; row.height=21;
+      const base=r.alert?RED_BG:(band%2?WHITE:'FFF6F4FC');
+      row.eachCell({includeEmpty:true},(c,i)=>{
+        c.fill=fill(base); c.alignment={vertical:'middle',indent:1,horizontal:i>=6?'right':'left'};
+        c.font={name:i===1||i===5?'Consolas':'Calibri',size:11,color:{argb:r.alert?RED_INK:INK},bold:r.alert||i===1||i===7};
+        c.border={bottom:line('FFEAE8F3'),top:newAcct?line('FFB9B4DB','thin'):undefined};
+        if(i>=6) {c.numFmt=CUR; c.font={...c.font,name:'Consolas'};}
+      });
+      const pc=row.getCell(2); if(!r.alert){ pc.fill=fill(PC[r.platform].bg); pc.font={name:'Calibri',size:11,bold:true,color:{argb:PC[r.platform].c}}; }
+      row.getCell(1).border={...row.getCell(1).border,left:{style:'thick',color:{argb:r.alert?RED:PC[r.platform].c}}};
+      if(!newAcct){ row.getCell(7).font={...row.getCell(7).font,color:{argb:r.alert?RED_INK:'FFA9A6C2'},bold:false}; } // PO Junto atenuado en filas repetidas
+    }
+    ws.autoFilter={from:{row:hr,column:1},to:{row:rn,column:7}};
+    ws.views=[{showGridLines:false,state:'frozen',ySplit:hr,xSplit:1}]; page(ws); ws.pageSetup.printTitlesRow=`${hr}:${hr}`;
+  }
+
+  /* ---------- HOJA 2: Resumen por Cuenta ---------- */
+  {
+    const cols=[{h:'Account #',w:16},{h:'Lotto Pro PO',w:18,cur:1},{h:'Lotto Lux PO',w:18,cur:1},{h:'Destiny Lotto PO',w:19,cur:1},{h:'PO Junto',w:19,cur:1},{h:'Tickets',w:10},{h:'Estado de alerta',w:36}];
+    const ws=wb.addWorksheet('Resumen por Cuenta',{properties:{tabColor:{argb:'FFE0457B'}}});
+    setW(ws,cols);
+    const tp=k=>C.accts.reduce((s,a)=>s+a[k],0);
+    const hr=banner(ws,7,'Resumen por Cuenta','Una fila por Account # · Lotto Pro + Lotto Lux + Destiny Lotto = PO Junto',
+      [['Lotto Pro',money(tp('Pro')),PC.Pro.c,CUR],['Lotto Lux',money(tp('Lux')),PC.Lux.c,CUR],['Destiny Lotto',money(tp('Dest')),PC.Dest.c,CUR],['Total PO Junto',money(totalAll),INK,CUR]]);
+    header(ws,hr,cols,[INK,PC.Pro.c,PC.Lux.c,PC.Dest.c,INK,INK,INK]);
+    const accts=[...C.accts].sort((a,b)=>b.junto-a.junto||a.acct.localeCompare(b.acct));
+    accts.forEach((a,idx)=>{
+      const row=ws.addRow([a.acct,money(a.Pro),money(a.Lux),money(a.Dest),money(a.junto),a.tickets,a.alert?'⚠ ALERTA +$100K · '+a.alertPlats.map(p=>PNAME[p]).join(', '):(a.plats.length>1?`${a.plats.length} plataformas`:'Sin alerta')]); row.height=22;
+      const base=a.alert?RED_BG:(idx%2?'FFF6F4FC':WHITE);
+      row.eachCell({includeEmpty:true},(c,i)=>{ c.fill=fill(base); c.border={bottom:line('FFEAE8F3')};
+        c.alignment={vertical:'middle',indent:1,horizontal:(i>=2&&i<=6)?'right':'left'};
+        c.font={name:(i===1||(i>=2&&i<=6))?'Consolas':'Calibri',size:11,color:{argb:a.alert?RED_INK:INK},bold:i===1||i===5||a.alert};
+        if(i>=2&&i<=5){c.numFmt=CURZ;} });
+      [['Pro',2],['Lux',3],['Dest',4]].forEach(([k,i])=>{ if(!a.alert&&a[k]>0){ row.getCell(i).font={name:'Consolas',size:11,bold:true,color:{argb:PC[k].c}}; } else if(!a[k]) row.getCell(i).font={name:'Consolas',size:11,color:{argb:'FFB9B6CE'}}; });
+      row.getCell(1).border={bottom:line('FFEAE8F3'),left:{style:'thick',color:{argb:a.alert?RED:INDIGO}}};
+      if(!a.alert) row.getCell(7).font={name:'Calibri',size:10.5,color:{argb:MUTE}};
+    });
+    const last=ws.lastRow.number;
+    const tr=ws.addRow(['TOTAL',money(tp('Pro')),money(tp('Lux')),money(tp('Dest')),money(totalAll),C.rows.length,'']); tr.height=26;
+    tr.eachCell({includeEmpty:true},(c,i)=>{ c.fill=fill(INK); c.font={name:i===1?'Calibri':'Consolas',size:11.5,bold:true,color:{argb:WHITE}}; c.alignment={vertical:'middle',indent:1,horizontal:i>=2&&i<=6?'right':'left'}; if(i>=2&&i<=5)c.numFmt=CUR; });
+    ws.autoFilter={from:{row:hr,column:1},to:{row:last,column:7}};
+    ws.views=[{showGridLines:false,state:'frozen',ySplit:hr}]; page(ws); ws.pageSetup.printTitlesRow=`${hr}:${hr}`;
+  }
+
+  /* ---------- HOJA 3: Alertas +100K ---------- */
+  {
+    const cols=[{h:'Account #',w:16},{h:'Plataforma',w:17},{h:'Draw',w:28},{h:'Draw Date',w:23},{h:'Ticket #',w:22},{h:'PO Separado',w:17,cur:1},{h:'PO Junto',w:17,cur:1}];
+    const ws=wb.addWorksheet('Alertas +100K',{properties:{tabColor:{argb:RED}}});
+    setW(ws,cols);
+    const al=C.rows.filter(r=>r.alert).sort((a,b)=>b.junto-a.junto||a.acct.localeCompare(b.acct)||b.po-a.po);
+    const hr=banner(ws,7,'⚠ Alertas Críticas +$100K','Clientes que superaron $100,000 en una sola plataforma · escalar de inmediato',
+      [['PO Junto máx.',al.length?money(Math.max(...al.map(r=>r.junto))):0,RED,CUR],['Casos',[...new Set(al.map(r=>r.acct+r.platform))].length,RED,'#,##0'],['Cuentas',[...new Set(al.map(r=>r.acct))].length,RED,'#,##0'],['Tickets',al.length,RED,'#,##0']],RED);
+    header(ws,hr,cols,Array(7).fill(RED_INK));
+    if(!al.length){ ws.mergeCells(hr+1,1,hr+1,7); const c=ws.getCell(hr+1,1); c.value='✓ Sin casos: ningún cliente superó $100,000 en una sola plataforma.'; c.font={name:'Calibri',size:12,italic:true,color:{argb:'FF0B7F6E'}}; c.alignment={vertical:'middle',indent:1}; ws.getRow(hr+1).height=32; }
+    al.forEach(r=>{ const row=ws.addRow([r.acct,PNAME[r.platform],r.draw,r.date,r.ticket,money(r.po),money(r.junto)]); row.height=22;
+      row.eachCell({includeEmpty:true},(c,i)=>{ c.fill=fill(RED_BG); c.border={bottom:line('FFF3B8C2')}; c.alignment={vertical:'middle',indent:1,horizontal:i>=6?'right':'left'};
+        c.font={name:(i===1||i===5||i>=6)?'Consolas':'Calibri',size:11,bold:true,color:{argb:RED_INK}}; if(i>=6)c.numFmt=CUR; });
+      row.getCell(1).border={bottom:line('FFF3B8C2'),left:{style:'thick',color:{argb:RED}}}; });
+    if(al.length) ws.autoFilter={from:{row:hr,column:1},to:{row:ws.lastRow.number,column:7}};
+    ws.views=[{showGridLines:false,state:'frozen',ySplit:hr}]; page(ws);
+  }
+
   const buf=await wb.xlsx.writeBuffer();
   const url=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
   const a=document.createElement('a'); const d=new Date();
-  a.href=url; a.download=`Lotto_Winners_${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.xlsx`;
+  a.href=url; a.download=`Lotto_Winner_Report_${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.xlsx`;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),2000);
   toast('Excel descargado ✓');
 }
