@@ -89,21 +89,44 @@ table.t{border-collapse:collapse;width:100%;font-size:13px}
 .acct-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
 .acct.open .acct-b{grid-template-rows:1fr}
 .acct-b>div{overflow:hidden;min-height:0}
-.cols{display:grid;gap:1rem;padding:.2rem 1.4rem 1.4rem 1.6rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cols{display:grid;gap:1rem;padding:.2rem 1.4rem 1.4rem 1.6rem;grid-template-columns:1fr}
 .pcol{background:color-mix(in srgb,var(--c) 6%,var(--paper));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);border-top:3px solid var(--c);padding:1rem}
 .acct.is-alert .pcol{background:var(--paper)}
 .tk{display:grid;grid-template-columns:1fr auto;gap:.1rem .8rem;padding:.65rem 0;border-top:1px dashed color-mix(in srgb,var(--c) 30%,transparent)}
 .tk:first-of-type{border-top:0}
 .tk.big .amt{color:var(--red);font-weight:700}
 @media (max-width:820px){.acct-h{grid-template-columns:auto 1fr auto 20px}.acct-h .pchips{display:none}}
-/* alert */
-.alertpanel{border:1px solid var(--red);background:var(--red-bg);position:relative;overflow:hidden}
-.alertpanel::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 120px at 0% 0%,color-mix(in srgb,var(--red) 22%,transparent),transparent);animation:breathe 4.5s ease-in-out infinite;pointer-events:none}
+/* alerts (red = critical, gold = $30K+, teal = Destiny) */
+.alertpanel{--ac:var(--red);--abg:var(--red-bg);--aink:var(--red-ink);border:1px solid var(--ac);background:var(--abg);position:relative;overflow:hidden}
+.alertpanel.gold{--ac:#c28a00;--abg:#fff6dc;--aink:#7a4d00}
+.alertpanel.teal{--ac:var(--des);--abg:#e3f6f2;--aink:#07594d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .alertpanel.gold{--ac:#ffc83d;--abg:#2b2410;--aink:#ffd978}:root:not([data-theme="light"]) .alertpanel.teal{--abg:#0f2a27;--aink:#8fe3d3}}
+.alertpanel::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 120px at 0% 0%,color-mix(in srgb,var(--ac) 22%,transparent),transparent);animation:breathe 4.5s ease-in-out infinite;pointer-events:none}
 @keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
-.acard{background:var(--paper);border:1.5px solid var(--red);color:var(--red-ink)}
-.acard .k{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:600}
-.pulse{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 var(--red);animation:pulse 2s infinite}
+.acard{background:var(--paper);border:1.5px solid var(--ac);color:var(--aink)}
+.acard .k{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);font-weight:600}
+.acard .hair{border-color:color-mix(in srgb,var(--ac) 30%,transparent)}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--ac,var(--red));box-shadow:0 0 0 0 var(--ac,var(--red));animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.bdg{display:inline-block;font-size:10.5px;font-weight:700;padding:.12rem .5rem;border-radius:99px;white-space:nowrap;letter-spacing:.02em}
+.bdg.crit{background:var(--red);color:#fff}
+.bdg.win{background:#ffc83d;color:#5c3a00}
+.bdg.dest{background:var(--des);color:#fff}
+.acct.is-win{border-color:#d9a400;background:color-mix(in srgb,#ffc83d 12%,var(--paper))}.acct.is-win::before{background:#d9a400}
+.acct.is-dest{border-color:var(--des);background:color-mix(in srgb,var(--des) 8%,var(--paper))}.acct.is-dest::before{background:var(--des)}
+.t tr.win td{background:color-mix(in srgb,#ffc83d 22%,var(--paper));color:#6b4300}
+.t tr.dest td{background:color-mix(in srgb,var(--des) 14%,var(--paper));color:#07594d}
+.t tr.win td:first-child{box-shadow:inset 3px 0 0 #d9a400}.t tr.dest td:first-child{box-shadow:inset 3px 0 0 var(--des)}
+.tkd{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:.5rem}
+.tkc{font-family:'JetBrains Mono',monospace;font-size:11px;padding:.1rem .45rem;border-radius:4px;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c);font-weight:500}
+.dtw{overflow-x:auto;grid-column:1/-1}
+table.dt{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+.dt th{text-align:left;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600;padding:.5rem .7rem;border-bottom:1px solid var(--ink)}
+.dt th.r,.dt td.r{text-align:right}
+.dt td{padding:.65rem .7rem;border-bottom:1px dashed var(--line);vertical-align:top}
+.dt tr.lv-crit td{background:var(--red-bg);color:var(--red-ink)}
+.dt tr.lv-win td{background:color-mix(in srgb,#ffc83d 20%,var(--paper))}
+.dt tr.lv-dest td{background:color-mix(in srgb,var(--des) 10%,var(--paper))}
 /* hero */
 #hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(120deg,#ffe9cf 0%,#f0e6ff 45%,#d9f5ee 100%)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #hero{background:linear-gradient(120deg,#2a1d3f,#1d1a3d 50%,#10302f)}}
@@ -151,7 +174,7 @@ input.s:focus{border-bottom-width:2px}
 
   <!-- RESULTS -->
   <section id="results" class="hidden space-y-8">
-    <div class="flex items-end justify-between flex-wrap gap-3"><h2 class="label">02 — Resultados</h2>
+    <div class="flex items-end justify-between flex-wrap gap-3"><div class="flex items-baseline gap-4 flex-wrap"><h2 class="label">02 — Results</h2><span id="period" class="label mono" style="color:var(--pro)"></span></div>
       <button id="exportBtn" class="btn solid">Descargar Excel (.xlsx) ↓</button></div>
 
     <div id="stats" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
@@ -165,6 +188,7 @@ input.s:focus{border-bottom-width:2px}
         <div class="flex gap-2 flex-wrap">
           <button class="chip" id="fAlert">Alerts only</button>
           <button class="chip" id="fMulti">Multi-platform</button>
+          <button class="chip" id="fSingle">Single platform</button>
         </div>
       </div>
       <div class="px-5 py-3 flex items-center justify-between hair-b flex-wrap gap-2">
@@ -230,7 +254,7 @@ const norm = s => String(s ?? '').toLowerCase().replace(/[^a-z0-9]/g,'');
 /* =========================================================
    STATE
    ========================================================= */
-const state = { data:{Pro:null,Lux:null,Dest:null}, view:'summary', plat:'all', onlyAlert:false, onlyMulti:false, q:'', sort:{k:'junto',d:-1}, page:1 };
+const state = { data:{Pro:null,Lux:null,Dest:null}, view:'summary', plats:new Set(), onlyAlert:false, onlyMulti:false, onlySingle:false, q:'', sort:{k:'junto',d:-1}, page:1 };
 const $ = id => document.getElementById(id);
 const PAGE = 250;
 
@@ -320,22 +344,47 @@ async function parseFile(file, pkey){
 /* =========================================================
    AGGREGATION
    ========================================================= */
-function compute(){
-  const all = []; for (const p of PLATFORMS) if (state.data[p.key]) all.push(...state.data[p.key].rows);
-  const acc = new Map();
-  for (const r of all){
-    let a = acc.get(r.acct); if(!a){ a={acct:r.acct,Pro:0,Lux:0,Dest:0,junto:0,tickets:0,items:[]}; acc.set(r.acct,a); }
-    a[r.platform]+=r.po; a.junto+=r.po; a.tickets++; a.items.push(r);
+const WIN_THRESHOLD = 30000, DEST_THRESHOLD = 22500;   // USD per draw per client
+const CRIT_C = ALERT_THRESHOLD*100, WIN_C = WIN_THRESHOLD*100, DEST_C = DEST_THRESHOLD*100;
+const ORDER = PLATFORMS.map(p=>p.key);
+// "KS Midday 1:55PM" and "KS Midday 1:59 PM" are the same drawing on different platforms -> strip the clock time
+const baseDraw = n => String(n||'').replace(/\s*\d{1,2}:\d{2}\s*([AaPp][Mm])?/g,'').replace(/\s+/g,' ').trim();
+const dayLabel = s => { const m=String(s).match(/^(\d\d)\/(\d\d)\/(\d{4})/); return m? new Date(+m[3],+m[1]-1,+m[2]).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : String(s); };
+function compute(sel){
+  const rows=[]; for (const p of PLATFORMS) if (state.data[p.key] && (!sel || sel.has(p.key))) rows.push(...state.data[p.key].rows);
+  const draws=new Map(), acc=new Map();
+  for (const r of rows){
+    const day=r.date.slice(0,10), dn=baseDraw(r.draw)||'—', key=r.acct+'|'+day+'|'+dn.toLowerCase();
+    let d=draws.get(key); if(!d){ d={acct:r.acct,draw:dn,day,dsort:sortDate(day),Pro:0,Lux:0,Dest:0,total:0,tickets:[]}; draws.set(key,d); }
+    d[r.platform]+=r.po; d.total+=r.po; d.tickets.push({platform:r.platform,ticket:r.ticket,po:r.po});
+    let a=acc.get(r.acct); if(!a){ a={acct:r.acct,Pro:0,Lux:0,Dest:0,junto:0,tickets:0,draws:[]}; acc.set(r.acct,a); }
+    a[r.platform]+=r.po; a.junto+=r.po; a.tickets++;
   }
-  const T = ALERT_THRESHOLD*100;
+  for (const d of draws.values()){
+    d.tickets.sort((x,y)=>ORDER.indexOf(x.platform)-ORDER.indexOf(y.platform)||y.po-x.po);
+    d.crit = d.total>CRIT_C; d.win = !d.crit && d.total>=WIN_C; d.dest = d.Dest>DEST_C;
+    d.level = d.crit?'crit':d.win?'win':d.dest?'dest':''; d.alert=!!d.level;
+    const a=acc.get(d.acct); d.junto=a.junto; a.draws.push(d);
+  }
   for (const a of acc.values()){
-    a.plats = PLATFORMS.filter(p=>a[p.key]>0).map(p=>p.key);
-    a.alertPlats = PLATFORMS.filter(p=>a[p.key]>T).map(p=>p.key);
-    a.alert = a.alertPlats.length>0;
+    a.draws.sort((x,y)=>x.dsort-y.dsort||y.total-x.total);
+    a.plats=PLATFORMS.filter(p=>a[p.key]>0).map(p=>p.key);
+    a.crit=a.draws.some(d=>d.crit); a.win=a.draws.some(d=>d.win); a.dest=a.draws.some(d=>d.dest);
+    a.alert=a.crit||a.win||a.dest; a.level=a.crit?'crit':a.win?'win':a.dest?'dest':'';
   }
-  for (const r of all){ const a=acc.get(r.acct); r.junto=a.junto; r.alert = a[r.platform]>T; r.dsort=sortDate(r.date); }
-  return { rows:all, accts:[...acc.values()] };
+  const ds=[...draws.values()].map(d=>d.dsort).filter(Boolean);
+  const dmin=ds.length?Math.min(...ds):0, dmax=ds.length?Math.max(...ds):0;
+  const dd=[...draws.values()]; const lab=v=>(dd.find(d=>d.dsort===v)||{}).day||'';
+  const period = !dmin ? '' : dmin===dmax ? dayLabel(lab(dmin)) : `${dayLabel(lab(dmin))} – ${dayLabel(lab(dmax))}`;
+  return { rows, draws:dd, accts:[...acc.values()], period };
 }
+const BADGE = {crit:['🚨 $100K+','crit'], win:['★ $30K+','win'], dest:['◆ Destiny $22.5K+','dest']};
+const badges = d => ['crit','win','dest'].filter(k=>d[k]).map(k=>`<span class="bdg ${BADGE[k][1]}">${BADGE[k][0]}</span>`).join('');
+const ALERT_TYPES = [
+  {k:'crit',cls:'',   title:'CRITICAL ALERTS (+$100K)',            sub:'client won over $100,000 in a single draw — escalate immediately', tag:'🚨 CRITICAL ALERT +$100K'},
+  {k:'win', cls:'gold',title:'$30K+ WINNERS — CONGRATULATION CALL', sub:'client won $30,000 or more in a single draw',                       tag:'🎉 $30K+ WIN — CONGRATULATION CALL'},
+  {k:'dest',cls:'teal',title:'DESTINY LOTTO ALERT (+$22,500)',      sub:'client won over $22,500 on Destiny Lotto',                          tag:'⭐ DESTINY LOTTO +$22,500'},
+];
 
 /* =========================================================
    UI: upload zones
@@ -393,44 +442,52 @@ async function load(k,file){
    ========================================================= */
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let C=null;
+const loaded = () => PLATFORMS.filter(p=>state.data[p.key]).map(p=>p.key);
 function render(){
-  const has = PLATFORMS.some(p=>state.data[p.key]);
+  const has = loaded().length>0;
   $('results').classList.toggle('hidden',!has);
   if(!has) return;
-  C = compute();
+  for (const k of [...state.plats]) if(!state.data[k]) state.plats.delete(k);
+  C = compute(state.plats.size ? state.plats : null);
+  $('period').textContent = C.period ? 'Winnings period · '+C.period : '';
   renderStats(); renderAlerts(); renderChips(); renderTable();
 }
 function renderStats(){
-  const tot=C.accts.reduce((s,a)=>s+a.junto,0), multi=C.accts.filter(a=>a.plats.length>1).length, al=C.accts.filter(a=>a.alert).length;
+  const tot=C.accts.reduce((s,a)=>s+a.junto,0), multi=C.accts.filter(a=>a.plats.length>1).length;
   const cells=[['Accounts',C.accts.length.toLocaleString()],['Winning tickets',C.rows.length.toLocaleString()],['On multiple platforms',multi.toLocaleString()],['Total prizes',usd(tot)]];
   $('stats').innerHTML = cells.map(([l,v],i)=>`<div class="card lift p-5 rise" style="animation-delay:${i*70}ms"><div class="label">${l}</div><div class="mono text-2xl mt-3 font-medium">${v}</div></div>`).join('');
 }
-function alertText(a, plat){
-  const tk = C.rows.filter(r=>r.acct===a.acct && r.platform===plat);
-  const lines=[`🚨 CRITICAL ALERT +$100K`,`Account #: ${a.acct}`,`Platform: ${PNAME[plat]}`,`Separate PO (${PNAME[plat]}): ${usd(a[plat])}`,`Combined PO: ${usd(a.junto)}`,`Winning tickets:`];
-  tk.forEach(r=>lines.push(`  - Draw: ${r.draw} | Draw Date: ${r.date} | Ticket #: ${r.ticket} | Separate PO: ${usd(r.po)}`));
-  return lines.join('\n');
+const tkLine = t => `${PNAME[t.platform]} · ${t.ticket} · ${usd(t.po)}`;
+function alertText(type,d){
+  const sep = PLATFORMS.filter(p=>d[p.key]>0).map(p=>`${p.name} ${usd(d[p.key])}`).join(' | ');
+  return [type.tag,`Account #: ${d.acct}`,`Draw: ${d.draw}`,`Draw Date: ${d.day}`,`Ticket #: ${d.tickets.map(t=>`${t.ticket} (${PNAME[t.platform]})`).join(', ')}`,
+    `Separate PO: ${sep}`,`Draw Total: ${usd(d.total)}`,`Combined PO: ${usd(d.junto)}`].join('\n');
 }
 function renderAlerts(){
-  const list=[]; C.accts.filter(a=>a.alert).forEach(a=>a.alertPlats.forEach(p=>list.push([a,p])));
-  list.sort((x,y)=>y[0][y[1]]-x[0][x[1]]);
-  if(!list.length){ $('alerts').innerHTML=`<div class="hair px-5 py-3 text-[13px] flex items-center gap-3" style="color:var(--mute)"><span class="dot" style="background:var(--des);margin:0"></span>No alerts: no customer exceeded ${usd(ALERT_THRESHOLD*100)} on a single platform.</div>`; return; }
-  window._alertTexts = list.map(([a,p])=>alertText(a,p));
-  $('alerts').innerHTML = `<div class="alertpanel p-5 sm:p-6"><div class="relative">
-    <div class="flex items-center gap-3 mb-5 flex-wrap"><span class="pulse"></span>
-      <h3 class="text-lg font-bold tracking-tight" style="color:var(--red)">CRITICAL ALERTS (+$100K)</h3>
-      <span class="text-xs mono" style="color:var(--red-ink)">${list.length} case(s) — escalate immediately</span></div>
-    <div class="grid lg:grid-cols-2 gap-4">${list.map(([a,p],i)=>{
-      const tk=C.rows.filter(r=>r.acct===a.acct&&r.platform===p).sort((x,y)=>y.po-x.po);
-      return `<div class="acard p-5">
-        <div class="flex justify-between items-start gap-3"><div><div class="k">Account #</div><div class="mono text-2xl font-semibold">${esc(a.acct)}</div></div>
-          <span class="pill p-${p}" style="--c:var(--red)">${PNAME[p]}</span></div>
-        <div class="grid grid-cols-2 gap-4 mt-4">
-          <div><div class="k">Separate PO · ${PNAME[p]}</div><div class="mono text-xl font-semibold">${usd(a[p])}</div></div>
-          <div><div class="k">Combined PO</div><div class="mono text-xl font-semibold">${usd(a.junto)}</div></div></div>
-        <div class="mt-4 overflow-auto" style="max-height:170px"><table class="w-full text-[12px]"><thead><tr class="k text-left"><th class="k py-1 font-semibold">Draw</th><th class="k font-semibold">Draw Date</th><th class="k font-semibold">Ticket #</th><th class="k text-right font-semibold">Sep. PO</th></tr></thead><tbody>
-          ${tk.map(r=>`<tr style="border-top:1px solid color-mix(in srgb,var(--red) 25%,transparent)"><td class="py-1.5 pr-2">${esc(r.draw)}</td><td class="mono pr-2">${esc(r.date)}</td><td class="mono pr-2">${esc(r.ticket)}</td><td class="mono text-right font-semibold">${usd(r.po)}</td></tr>`).join('')}</tbody></table></div>
-        <button class="btn red mt-4 w-full" data-copy="${i}">Copy alert data</button></div>`;}).join('')}</div></div></div>`;
+  window._alertTexts=[]; let html='';
+  for (const t of ALERT_TYPES){
+    const list=C.draws.filter(d=>d[t.k]).sort((x,y)=>(t.k==='dest'?y.Dest-x.Dest:y.total-x.total)||x.acct.localeCompare(y.acct));
+    if(!list.length) continue;
+    html += `<div class="alertpanel ${t.cls} p-5 sm:p-6"><div class="relative">
+      <div class="flex items-center gap-3 mb-5 flex-wrap"><span class="pulse"></span>
+        <h3 class="text-lg font-bold tracking-tight" style="color:var(--ac)">${t.title}</h3>
+        <span class="text-xs mono" style="color:var(--aink)">${list.length} case(s) — ${t.sub}</span></div>
+      <div class="grid lg:grid-cols-2 gap-4">${list.map(d=>{
+        const idx=window._alertTexts.push(alertText(t,d))-1;
+        return `<div class="acard p-5">
+          <div class="flex justify-between items-start gap-3"><div><div class="k">Account #</div><div class="mono text-2xl font-semibold">${esc(d.acct)}</div></div>
+            <span class="bdg ${t.k}">${t.tag.split(' — ')[0]}</span></div>
+          <div class="grid grid-cols-2 gap-4 mt-3"><div><div class="k">Draw</div><div class="text-[14px] font-semibold">${esc(d.draw)}</div></div>
+            <div><div class="k">Draw Date</div><div class="mono text-[13px]">${esc(d.day)}</div></div></div>
+          <div class="k mt-4">Separate PO</div>
+          <div class="grid grid-cols-3 gap-2 mt-1">${PLATFORMS.map(p=>`<div class="px-2 py-1.5 hair" style="${t.k==='dest'&&p.key==='Dest'?'border-color:var(--ac);border-width:2px':''}"><div class="text-[10.5px] opacity-80">${p.name}</div><div class="mono text-[14px] font-semibold">${d[p.key]>0?usd(d[p.key]):'—'}</div></div>`).join('')}</div>
+          <div class="grid grid-cols-2 gap-4 mt-3"><div><div class="k">Draw Total</div><div class="mono text-xl font-semibold">${usd(d.total)}</div></div>
+            <div><div class="k">Combined PO</div><div class="mono text-xl font-semibold">${usd(d.junto)}</div></div></div>
+          <div class="k mt-4">Ticket #</div>
+          <div class="mt-1 overflow-auto" style="max-height:120px">${d.tickets.map(x=>`<div class="mono text-[12px] py-0.5">${esc(tkLine(x))}</div>`).join('')}</div>
+          <button class="btn red mt-4 w-full" data-copy="${idx}">Copy alert data</button></div>`;}).join('')}</div></div></div>`;
+  }
+  $('alerts').innerHTML = html ? `<div class="space-y-5">${html}</div>` : `<div class="hair px-5 py-3 text-[13px] flex items-center gap-3" style="color:var(--mute)"><span class="dot" style="background:var(--des);margin:0"></span>No alerts: no client won $30,000+ in a single draw, over ${usd(CRIT_C)}, or over ${usd(DEST_C)} on Destiny Lotto.</div>`;
   $('alerts').querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyText(window._alertTexts[b.dataset.copy]));
 }
 async function copyText(t){
@@ -439,52 +496,59 @@ async function copyText(t){
   toast('Alert data copied ✓');
 }
 function renderChips(){
-  const opts=[['all','Todas'],...PLATFORMS.filter(p=>state.data[p.key]).map(p=>[p.key,p.name])];
-  if(!opts.some(o=>o[0]===state.plat)) state.plat='all';
-  $('chips').innerHTML=opts.map(([k,n])=>`<button class="chip ${state.plat===k?'on':''}" data-p="${k}">${n}</button>`).join('');
-  $('chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{state.plat=b.dataset.p;state.page=1;render();});
-  $('fAlert').classList.toggle('on',state.onlyAlert); $('fMulti').classList.toggle('on',state.onlyMulti);
+  const L=PLATFORMS.filter(p=>state.data[p.key]);
+  const all=state.plats.size===0;
+  $('chips').innerHTML=`<button class="chip ${all?'on':''}" data-p="all">All</button>`+L.map(p=>`<button class="chip ${state.plats.has(p.key)?'on':''}" data-p="${p.key}">${p.name}</button>`).join('');
+  $('chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.p;
+    if(k==='all') state.plats.clear(); else { state.plats.has(k)?state.plats.delete(k):state.plats.add(k); if(state.plats.size===L.length) state.plats.clear(); }
+    state.page=1; render(); });
+  $('fAlert').classList.toggle('on',state.onlyAlert); $('fMulti').classList.toggle('on',state.onlyMulti); $('fSingle').classList.toggle('on',state.onlySingle);
 }
-const accMap = () => new Map(C.accts.map(a=>[a.acct,a]));
 function filtered(){
-  const q=state.q.trim().toUpperCase().replace(/\s+/g,''), am=accMap();
+  const q=state.q.trim().toUpperCase().replace(/\s+/g,'');
+  const m=state.onlyMulti, s=state.onlySingle;
+  const okAcct=a=>(!state.onlyAlert||a.alert)&&(m===s||(m?a.plats.length>1:a.plats.length===1))
+    &&(!q||a.acct.includes(q)||a.draws.some(d=>d.tickets.some(t=>String(t.ticket).toUpperCase().includes(q))));
+  const accts=C.accts.filter(okAcct);
+  const {k,d}=state.sort;
   if(state.view==='detail'){
-    let r=C.rows.filter(x=>(state.plat==='all'||x.platform===state.plat)
-      &&(!state.onlyAlert||x.alert)&&(!state.onlyMulti||am.get(x.acct).plats.length>1)
-      &&(!q||x.acct.includes(q)||x.ticket.toUpperCase().includes(q)));
-    const {k,d}=state.sort, g={acct:x=>x.acct,platform:x=>x.platform,draw:x=>x.draw,date:x=>x.dsort,ticket:x=>x.ticket,po:x=>x.po,junto:x=>x.junto};
+    const set=new Set(accts.map(a=>a.acct));
+    const rows=C.draws.filter(x=>set.has(x.acct)&&(!state.onlyAlert||x.alert)&&(!q||x.acct.includes(q)||x.tickets.some(t=>String(t.ticket).toUpperCase().includes(q))));
+    const rank={crit:3,win:2,dest:1,'':0};
+    const g={acct:x=>x.acct,draw:x=>x.draw,date:x=>x.dsort,Pro:x=>x.Pro,Lux:x=>x.Lux,Dest:x=>x.Dest,total:x=>x.total,junto:x=>x.junto,alert:x=>rank[x.level]};
     const f=g[k]||g.junto;
-    return r.sort((a,b)=>{const A=f(a),B=f(b); return A<B?-d:A>B?d:((b.junto-a.junto)||a.acct.localeCompare(b.acct)||(b.po-a.po));});
+    return rows.sort((a,b)=>{const A=f(a),B=f(b); return A<B?-d:A>B?d:((b.junto-a.junto)||a.acct.localeCompare(b.acct)||(a.dsort-b.dsort)||(b.total-a.total));});
   }
-  const tkAcct = q ? new Set(C.rows.filter(x=>x.ticket.toUpperCase().includes(q)).map(x=>x.acct)) : null;
-  let a=C.accts.filter(x=>(state.plat==='all'||x[state.plat]>0)&&(!state.onlyAlert||x.alert)&&(!state.onlyMulti||x.plats.length>1)
-      &&(!q||x.acct.includes(q)||tkAcct.has(x.acct)));
-  const {k,d}=state.sort, kk=['acct','Pro','Lux','Dest','junto','tickets','alert'].includes(k)?k:'junto';
-  return a.sort((x,y)=>{const A=x[kk],B=y[kk]; return A<B?-d:A>B?d:x.acct.localeCompare(y.acct);});
+  const kk=['acct','Pro','Lux','Dest','junto','tickets'].includes(k)?k:'junto';
+  return accts.sort((x,y)=>{const A=x[kk],B=y[kk]; return A<B?-d:A>B?d:x.acct.localeCompare(y.acct);});
 }
 const openSet=new Set();
 const CPAGE=40;
+const ticketChips = d => d.tickets.map(t=>`<span class="tkc p-${t.platform}" title="${esc(PNAME[t.platform])} · ${usd(t.po)}">${esc(t.ticket)}</span>`).join('');
 function renderCards(rows){
-  const shown=rows.slice(0,state.page*CPAGE), T=ALERT_THRESHOLD*100;
+  const shown=rows.slice(0,state.page*CPAGE);
   $('cards').innerHTML = shown.length ? shown.map(a=>{
     let acc=0; const ring=PLATFORMS.map(p=>{const s=acc, e=acc+(a[p.key]/a.junto*100); acc=e; return `var(--${p.key==='Pro'?'pro':p.key==='Lux'?'lux':'des'}) ${s}% ${e}%`;}).join(',');
     const chips=PLATFORMS.map(p=>`<span class="pc p-${p.key}${a[p.key]>0?'':' zero'}">${p.name} · ${a[p.key]>0?usd(a[p.key]):'—'}</span>`).join('');
-    const cols=PLATFORMS.filter(p=>a[p.key]>0).map(p=>{
-      const items=a.items.filter(r=>r.platform===p.key).sort((x,y)=>y.po-x.po);
-      return `<div class="pcol p-${p.key}"><div class="flex justify-between items-baseline mb-2"><b style="color:var(--c)" class="text-[13px]">${p.name}</b><span class="mono text-[13px] font-semibold">${usd(a[p.key])}</span></div>
-        <div class="label mb-1">${items.length} ticket${items.length>1?'s':''}</div>
-        ${items.map(r=>`<div class="tk ${r.po>T?'big':''}"><div><div class="text-[13px] font-semibold">${esc(r.draw)||'—'}</div><div class="mono text-[11.5px]" style="color:var(--mute)">${esc(r.date)}</div><div class="mono text-[11.5px]">#${esc(r.ticket)}</div></div><div class="amt mono text-[14px] font-semibold self-center">${usd(r.po)}</div></div>`).join('')}</div>`;}).join('');
+    const abd=['crit','win','dest'].filter(k=>a[k]).map(k=>`<span class="bdg ${BADGE[k][1]}">${BADGE[k][0]}</span>`).join(' ');
+    const body=`<div class="dtw"><table class="dt"><thead><tr><th>Draw</th>${PLATFORMS.map(p=>`<th class="r p-${p.key}" style="color:var(--c)">${p.name}</th>`).join('')}<th class="r">Draw Total</th></tr></thead><tbody>
+      ${a.draws.map(d=>`<tr class="lv-${d.level}"><td><div class="flex items-center gap-2 flex-wrap"><b class="text-[13px]">${esc(d.draw)}</b><span class="mono text-[11.5px]" style="color:var(--mute)">${esc(d.day)}</span>${badges(d)}</div>
+        <div class="mt-1 flex flex-wrap gap-1">${ticketChips(d)}</div></td>
+        ${PLATFORMS.map(p=>`<td class="r mono p-${p.key}" style="${d[p.key]>0?'color:var(--c);font-weight:600':'color:var(--mute);opacity:.45'}">${d[p.key]>0?usd(d[p.key]):'—'}</td>`).join('')}
+        <td class="r mono" style="font-weight:700">${usd(d.total)}</td></tr>`).join('')}
+      </tbody></table></div>`;
     const open=openSet.has(a.acct);
-    return `<article class="acct ${a.alert?'is-alert':''} ${open?'open':''}" data-a="${esc(a.acct)}">
+    return `<article class="acct ${a.crit?'is-alert':a.win?'is-win':a.dest?'is-dest':''} ${open?'open':''}" data-a="${esc(a.acct)}">
       <button class="acct-h" aria-expanded="${open}">
         <div class="ring" style="background:conic-gradient(${ring})"><span class="mono">${a.plats.length}</span></div>
         <div><div class="label">Account #</div><div class="mono text-xl font-semibold tracking-tight">${esc(a.acct)}</div>
-          <div class="text-[11.5px]" style="color:var(--mute)">${a.tickets} ticket${a.tickets>1?'s':''} · ${a.plats.length} platform${a.plats.length>1?'s':''}</div></div>
-        <div class="pchips">${chips}</div>
-        <div class="text-right"><div class="label">Combined PO</div><div class="mono text-xl font-bold" style="${a.alert?'color:var(--red)':''}">${usd(a.junto)}</div>${a.alert?'<div class="text-[11px] font-bold" style="color:var(--red)">⚠ +$100K</div>':''}</div>
+          <div class="text-[11.5px]" style="color:var(--mute)">${a.draws.length} draw${a.draws.length>1?'s':''} · ${a.tickets} ticket${a.tickets>1?'s':''} · ${a.plats.length} platform${a.plats.length>1?'s':''}</div></div>
+        <div><div class="pchips">${chips}</div>${abd?`<div class="mt-2 flex flex-wrap gap-1">${abd}</div>`:''}</div>
+        <div class="text-right"><div class="label">Combined PO</div><div class="mono text-xl font-bold" style="${a.crit?'color:var(--red)':''}">${usd(a.junto)}</div></div>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
       </button>
-      <div class="acct-b"><div><div class="cols">${cols}</div></div></div></article>`;}).join('')
+      <div class="acct-b"><div><div class="cols">${body}</div></div></div></article>`;}).join('')
     : `<div class="text-center py-10" style="color:var(--mute)">No results for this filter.</div>`;
   $('cards').querySelectorAll('.acct-h').forEach(b=>b.onclick=()=>{const art=b.parentElement,k=art.dataset.a;
     const o=!art.classList.contains('open'); art.classList.toggle('open',o); b.setAttribute('aria-expanded',o); o?openSet.add(k):openSet.delete(k);});
@@ -497,18 +561,18 @@ function renderTable(){
   $('sortSel').classList.toggle('hidden',det); $('expAll').classList.toggle('hidden',det);
   if(!det) return renderCards(rows);
   const shown=rows.slice(0,state.page*PAGE);
-  const cols = det
-    ? [['acct','Account #'],['platform','Platform'],['draw','Draw'],['date','Draw Date'],['ticket','Ticket #'],['po','Separate PO','r'],['junto','Combined PO','r']]
-    : [['acct','Account #'],['Pro','Lotto Pro','r'],['Lux','Lotto Lux','r'],['Dest','Destiny Lotto','r'],['junto','Combined PO','r'],['tickets','Tickets','r'],['alert','Status']];
+  const cols=[['acct','Account #'],['draw','Draw'],['date','Draw Date'],['tk','Ticket #'],['Pro','Lotto Pro','r'],['Lux','Lotto Lux','r'],['Dest','Destiny Lotto','r'],['total','Draw Total','r'],['junto','Combined PO','r'],['alert','Alert']];
   const arrow=k=>state.sort.k===k?(state.sort.d>0?' ↑':' ↓'):'';
   let h=`<thead><tr>${cols.map(([k,n,c])=>`<th data-k="${k}" class="${c||''}">${n}${arrow(k)}</th>`).join('')}</tr></thead><tbody>`;
   if(!shown.length) h+=`<tr><td colspan="${cols.length}" class="text-center py-10" style="color:var(--mute)">No results for this filter.</td></tr>`;
-  if(det) h+=shown.map(r=>`<tr class="${r.alert?'alert':''}"><td class="mono font-medium">${esc(r.acct)}</td><td><span class="pill p-${r.platform}" ${r.alert?'style="--c:var(--red)"':''}>${PNAME[r.platform]}</span></td><td>${esc(r.draw)}</td><td class="mono">${esc(r.date)}</td><td class="mono">${esc(r.ticket)}</td><td class="mono r">${usd(r.po)}${r.alert?' ⚠':''}</td><td class="mono r font-semibold">${usd(r.junto)}</td></tr>`).join('');
-  else h+=shown.map(a=>{const cell=p=>a[p]>0?usd(a[p]):`<span style="color:var(--mute)">—</span>`;
-    return `<tr class="${a.alert?'alert':''}"><td class="mono font-medium">${esc(a.acct)}</td><td class="mono r">${cell('Pro')}</td><td class="mono r">${cell('Lux')}</td><td class="mono r">${cell('Dest')}</td><td class="mono r font-semibold">${usd(a.junto)}</td><td class="mono r">${a.tickets}</td><td>${a.alert?`<b>⚠ +$100K · ${a.alertPlats.map(p=>PNAME[p]).join(', ')}</b>`:a.plats.length>1?`${a.plats.length} platforms`:'—'}</td></tr>`;}).join('');
+  h+=shown.map(d=>{const cell=p=>d[p]>0?usd(d[p]):`<span style="opacity:.4">—</span>`;
+    return `<tr class="${d.level?(d.level==='crit'?'alert':d.level):''}"><td class="mono font-medium">${esc(d.acct)}</td><td class="font-medium">${esc(d.draw)}</td><td class="mono">${esc(d.day)}</td>
+      <td class="mono" style="white-space:normal;min-width:190px;line-height:1.5">${d.tickets.map(t=>`<div><span class="tkd p-${t.platform}"></span>${esc(t.ticket)}</div>`).join('')}</td>
+      <td class="mono r">${cell('Pro')}</td><td class="mono r">${cell('Lux')}</td><td class="mono r">${cell('Dest')}</td>
+      <td class="mono r font-semibold">${usd(d.total)}</td><td class="mono r font-semibold">${usd(d.junto)}</td><td>${badges(d)||'<span style="opacity:.4">—</span>'}</td></tr>`;}).join('');
   $('tbl').innerHTML=h+'</tbody>';
-  $('tbl').querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k; state.sort = state.sort.k===k?{k,d:-state.sort.d}:{k,d:['acct','platform','draw','ticket'].includes(k)?1:-1}; state.page=1; renderTable();});
-  $('count').textContent=`${shown.length.toLocaleString()} / ${rows.length.toLocaleString()} ${det?'tickets':'accounts'}`;
+  $('tbl').querySelectorAll('th').forEach(th=>{ if(th.dataset.k==='tk') return; th.onclick=()=>{const k=th.dataset.k; state.sort = state.sort.k===k?{k,d:-state.sort.d}:{k,d:['acct','draw'].includes(k)?1:-1}; state.page=1; renderTable();}; });
+  $('count').textContent=`${shown.length.toLocaleString()} / ${rows.length.toLocaleString()} draws`;
   $('more').classList.toggle('hidden',shown.length>=rows.length);
 }
 
@@ -516,29 +580,30 @@ function renderTable(){
    EXCEL EXPORT (ExcelJS)
    ========================================================= */
 async function exportXlsx(){
-  if(!C||!window.ExcelJS) return toast('ExcelJS is not available (check your connection).');
+  if(!window.ExcelJS) return toast('ExcelJS is not available (check your connection).');
+  const E=compute(null);                       // the export always contains every loaded platform
+  if(!E.draws.length) return toast('Nothing to export yet.');
   const wb=new ExcelJS.Workbook(); wb.creator='Lotto Winner Report'; wb.created=new Date();
-  const INK='FF1E1B3A', INDIGO='FF4F46E5', PINK='FFE0457B', LAV='FFEEEBFF', CREAM='FFFBF6EE', WHITE='FFFFFFFF', MUTE='FF6B6886';
+  const INK='FF1E1B3A', INDIGO='FF4F46E5', PINK='FFE0457B', LAV='FFEEEBFF', WHITE='FFFFFFFF', MUTE='FF6B6886';
   const PC={Pro:{c:'FF4F46E5',bg:'FFE9E7FD'},Lux:{c:'FFC25E00',bg:'FFFDEBD6'},Dest:{c:'FF0B7F6E',bg:'FFDDF4EF'}};
-  const RED_BG='FFFDE2E6', RED_INK='FF8F0A20', RED='FFD6143A';
+  const LV={crit:{bg:'FFFDE2E6',ink:'FF8F0A20',bar:'FFD6143A',label:'CRITICAL +$100K'},win:{bg:'FFFFF1C9',ink:'FF7A4D00',bar:'FFD99A00',label:'$30K+ WIN'},dest:{bg:'FFD7F3EC',ink:'FF07594D',bar:'FF0B7F6E',label:'DESTINY +$22.5K'}};
   const CUR='$#,##0.00', CURZ='$#,##0.00;-$#,##0.00;"—"';
   const fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
   const line=(c='FFE3E1EE',st='thin')=>({style:st,color:{argb:c}});
-  const money=(c)=>c/100;
-  const now=new Date(), stamp=now.toLocaleString('en-US',{dateStyle:'long',timeStyle:'short'});
-  const totalAll=C.accts.reduce((s,a)=>s+a.junto,0), nAlert=C.accts.filter(a=>a.alert).length;
+  const money=c=>c/100;
+  const stamp=new Date().toLocaleString('en-US',{dateStyle:'long',timeStyle:'short'});
+  const sub=txt=>`${E.period?'Winnings period: '+E.period+' · ':''}${txt}`;
+  const totalAll=E.accts.reduce((s,a)=>s+a.junto,0);
+  const flagText=d=>['crit','win','dest'].filter(k=>d[k]).map(k=>LV[k].label).join(' · ');
 
-  /* banner de título + tarjetas KPI (filas 1-4), devuelve la fila del encabezado de tabla */
-  function banner(ws,ncol,title,sub,kpis,color=INDIGO){
+  function banner(ws,ncol,title,subtitle,kpis,color=INDIGO){
     ws.views=[{showGridLines:false}];
     ws.mergeCells(1,1,1,ncol); const t=ws.getCell(1,1); t.value=title;
     t.font={name:'Calibri',size:22,bold:true,color:{argb:WHITE}}; t.alignment={vertical:'middle',indent:1}; ws.getRow(1).height=42;
-    ws.mergeCells(2,1,2,ncol); const s=ws.getCell(2,1); s.value=sub;
-    s.font={name:'Calibri',size:10.5,italic:true,color:{argb:'FFE6E3FF'}}; s.alignment={vertical:'middle',indent:1}; ws.getRow(2).height=20;
-    for(let c=1;c<=ncol;c++){ ws.getCell(1,c).fill=fill(color); ws.getCell(2,c).fill=fill(color); }
-    // acento rosa fino
-    for(let c=1;c<=ncol;c++) ws.getCell(3,c).fill=fill(PINK); ws.getRow(3).height=3;
-    // KPIs: etiqueta (fila 4) y valor (fila 5), repartidos sobre las columnas
+    ws.mergeCells(2,1,2,ncol); const s=ws.getCell(2,1); s.value=subtitle;
+    s.font={name:'Calibri',size:11,italic:true,color:{argb:'FFF1EFFF'}}; s.alignment={vertical:'middle',indent:1}; ws.getRow(2).height=22;
+    for(let c=1;c<=ncol;c++){ ws.getCell(1,c).fill=fill(color); ws.getCell(2,c).fill=fill(color); ws.getCell(3,c).fill=fill(PINK); }
+    ws.getRow(3).height=3;
     const base=Math.floor(ncol/kpis.length), rem=ncol-base*kpis.length; let cur=1;
     kpis.forEach((k,i)=>{ const sp=base+(i<rem?1:0), c1=cur, c2=cur+sp-1; cur=c2+1;
       if(c2>c1){ws.mergeCells(4,c1,4,c2);ws.mergeCells(5,c1,5,c2);}
@@ -546,92 +611,109 @@ async function exportXlsx(){
       l.font={name:'Calibri',size:9,bold:true,color:{argb:MUTE}}; v.font={name:'Consolas',size:16,bold:true,color:{argb:k[2]||INK}};
       if(k[3]) v.numFmt=k[3];
       l.alignment={indent:1,vertical:'bottom'}; v.alignment={horizontal:'left',indent:1,vertical:'middle'};
-      for(let c=c1;c<=c2;c++){ for(const r of [4,5]){ const cell=ws.getCell(r,c); cell.fill=fill(LAV); } } });
+      for(let c=c1;c<=c2;c++){ ws.getCell(4,c).fill=fill(LAV); ws.getCell(5,c).fill=fill(LAV); } });
     ws.getRow(4).height=18; ws.getRow(5).height=30; ws.getRow(6).height=8;
     return 7;
   }
   function header(ws,row,cols,colors){
     const r=ws.getRow(row); r.height=28;
     cols.forEach((c,i)=>{ const cell=r.getCell(i+1); cell.value=c.h;
-      cell.font={name:'Calibri',size:11,bold:true,color:{argb:WHITE}};
-      cell.fill=fill((colors&&colors[i])||INK);
-      cell.alignment={vertical:'middle',horizontal:c.cur?'right':'left',indent:1};
-      cell.border={bottom:line(PINK,'medium')}; });
+      cell.font={name:'Calibri',size:11,bold:true,color:{argb:WHITE}}; cell.fill=fill((colors&&colors[i])||INK);
+      cell.alignment={vertical:'middle',horizontal:c.cur?'right':'left',indent:1,wrapText:true}; cell.border={bottom:line(PINK,'medium')}; });
   }
   const setW=(ws,cols)=>cols.forEach((c,i)=>ws.getColumn(i+1).width=c.w);
   const page=ws=>{ws.pageSetup={orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2}};};
+  const tickets=d=>d.tickets.map(t=>`${{Pro:'Pro',Lux:'Lux',Dest:'Dest'}[t.platform]} · ${t.ticket}`).join('\n');
+  const rowH=n=>Math.min(400,Math.max(22,15*n+6));
 
-  /* ---------- HOJA 1: Detalle General ---------- */
+  /* ---------- SHEET 1: General Detail (one line per account + draw, accounts merged) ---------- */
   {
-    const cols=[{h:'Account #',w:15},{h:'Platform',w:17},{h:'Draw',w:28},{h:'Draw Date',w:23},{h:'Ticket #',w:22},{h:'Separate PO',w:17,cur:1},{h:'Combined PO',w:17,cur:1}];
+    const cols=[{h:'Account #',w:15},{h:'Draw',w:24},{h:'Draw Date',w:14},{h:'Ticket #',w:32},{h:'Lotto Pro',w:15,cur:1},{h:'Lotto Lux',w:15,cur:1},{h:'Destiny Lotto',w:15,cur:1},{h:'Draw Total',w:16,cur:1},{h:'Combined PO',w:17,cur:1},{h:'Alert',w:22}];
     const ws=wb.addWorksheet('General Detail',{properties:{tabColor:{argb:INDIGO}}});
     setW(ws,cols);
-    const hr=banner(ws,7,'Lotto Winner Report',`Winners detail by ticket · generated ${stamp}`,
-      [['Accounts',C.accts.length,INDIGO,'#,##0'],['Tickets',C.rows.length,INDIGO,'#,##0'],['Total prizes',money(totalAll),'FF0B7F6E',CUR],['Alerts +$100K',nAlert,nAlert?RED:MUTE,'#,##0']]);
+    const nAlert=E.draws.filter(d=>d.alert).length;
+    const hr=banner(ws,10,'Lotto Winner Report',sub(`Winners by account and draw · generated ${stamp}`),
+      [['Accounts',E.accts.length,INDIGO,'#,##0'],['Winning tickets',E.rows.length,INDIGO,'#,##0'],['Total prizes',money(totalAll),'FF0B7F6E',CUR],['Alert draws',nAlert,nAlert?'FFD6143A':MUTE,'#,##0']]);
     header(ws,hr,cols);
-    const sorted=[...C.rows].sort((a,b)=>b.junto-a.junto||a.acct.localeCompare(b.acct)||PLATFORMS.findIndex(p=>p.key===a.platform)-PLATFORMS.findIndex(p=>p.key===b.platform)||b.po-a.po);
-    let prev=null, band=0, rn=hr;
-    for(const r of sorted){
-      const newAcct=r.acct!==prev; if(newAcct){band++;prev=r.acct;}
-      const row=ws.addRow([r.acct,PNAME[r.platform],r.draw,r.date,r.ticket,money(r.po),money(r.junto)]); rn=row.number; row.height=21;
-      const base=r.alert?RED_BG:(band%2?WHITE:'FFF6F4FC');
-      row.eachCell({includeEmpty:true},(c,i)=>{
-        c.fill=fill(base); c.alignment={vertical:'middle',indent:1,horizontal:i>=6?'right':'left'};
-        c.font={name:i===1||i===5?'Consolas':'Calibri',size:11,color:{argb:r.alert?RED_INK:INK},bold:r.alert||i===1||i===7};
-        c.border={bottom:line('FFEAE8F3'),top:newAcct?line('FFB9B4DB','thin'):undefined};
-        if(i>=6) {c.numFmt=CUR; c.font={...c.font,name:'Consolas'};}
+    const accts=[...E.accts].sort((a,b)=>b.junto-a.junto||a.acct.localeCompare(b.acct));
+    accts.forEach((a,ai)=>{
+      const first=ws.lastRow.number+1, bandc=ai%2?WHITE:'FFF6F4FC';
+      a.draws.forEach((d,di)=>{
+        const row=ws.addRow([a.acct,d.draw,d.day,tickets(d),money(d.Pro),money(d.Lux),money(d.Dest),money(d.total),money(a.junto),flagText(d)]);
+        row.height=rowH(d.tickets.length);
+        const lv=LV[d.level];
+        row.eachCell({includeEmpty:true},(c,i)=>{
+          c.fill=fill(lv?lv.bg:bandc);
+          c.alignment={vertical:'middle',indent:1,horizontal:i>=5&&i<=9?'right':'left',wrapText:i===4||i===10};
+          c.font={name:(i===3||i===4||(i>=5&&i<=9))?'Consolas':'Calibri',size:11,color:{argb:lv?lv.ink:INK},bold:!!lv||i===2||i===8};
+          c.border={bottom:line(di===a.draws.length-1?'FFB9B4DB':'FFEAE8F3'),top:di===0?line('FFB9B4DB'):undefined};
+          if(i>=5&&i<=9) c.numFmt=CURZ;
+        });
+        if(!lv) [['Pro',5],['Lux',6],['Dest',7]].forEach(([k,i])=>{ const c=row.getCell(i); c.font= d[k]>0 ? {name:'Consolas',size:11,bold:true,color:{argb:PC[k].c}} : {name:'Consolas',size:11,color:{argb:'FFB9B6CE'}}; });
+        row.getCell(10).font={name:'Calibri',size:10.5,bold:true,color:{argb:lv?lv.ink:MUTE}};
+        const a1=row.getCell(1); a1.border={...a1.border,left:{style:'thick',color:{argb:lv?lv.bar:INDIGO}}};
       });
-      const pc=row.getCell(2); if(!r.alert){ pc.fill=fill(PC[r.platform].bg); pc.font={name:'Calibri',size:11,bold:true,color:{argb:PC[r.platform].c}}; }
-      row.getCell(1).border={...row.getCell(1).border,left:{style:'thick',color:{argb:r.alert?RED:PC[r.platform].c}}};
-      if(!newAcct){ row.getCell(7).font={...row.getCell(7).font,color:{argb:r.alert?RED_INK:'FFA9A6C2'},bold:false}; } // Combined PO atenuado en filas repetidas
-    }
-    ws.autoFilter={from:{row:hr,column:1},to:{row:rn,column:7}};
-    ws.views=[{showGridLines:false,state:'frozen',ySplit:hr,xSplit:1}]; page(ws); ws.pageSetup.printTitlesRow=`${hr}:${hr}`;
+      const last=ws.lastRow.number;
+      // merge the account number and combined PO over all of the account's rows
+      for(const col of [1,9]){
+        if(last>first) ws.mergeCells(first,col,last,col);
+        const c=ws.getCell(first,col);
+        c.alignment={vertical:'middle',horizontal:col===1?'center':'right',indent:col===1?0:1};
+        c.font={name:'Consolas',size:col===1?12:12,bold:true,color:{argb:a.crit?'FF8F0A20':INK}};
+        c.fill=fill(a.crit?LV.crit.bg:'FFFFFFFF');
+        c.border={top:line('FFB9B4DB'),bottom:line('FFB9B4DB'),left:col===1?{style:'thick',color:{argb:a.alert?LV[a.level].bar:INDIGO}}:undefined};
+        c.numFmt=CUR;
+      }
+    });
+    ws.views=[{showGridLines:false,state:'frozen',ySplit:hr}]; page(ws); ws.pageSetup.printTitlesRow=`${hr}:${hr}`;
   }
 
-  /* ---------- HOJA 2: Resumen por Cuenta ---------- */
+  /* ---------- SHEET 2: Account Summary ---------- */
   {
-    const cols=[{h:'Account #',w:16},{h:'Lotto Pro PO',w:18,cur:1},{h:'Lotto Lux PO',w:18,cur:1},{h:'Destiny Lotto PO',w:19,cur:1},{h:'Combined PO',w:19,cur:1},{h:'Tickets',w:10},{h:'Alert status',w:36}];
+    const cols=[{h:'Account #',w:16},{h:'Lotto Pro PO',w:18,cur:1},{h:'Lotto Lux PO',w:18,cur:1},{h:'Destiny Lotto PO',w:19,cur:1},{h:'Combined PO',w:19,cur:1},{h:'Draws',w:9},{h:'Alert status',w:44}];
     const ws=wb.addWorksheet('Account Summary',{properties:{tabColor:{argb:'FFE0457B'}}});
     setW(ws,cols);
-    const tp=k=>C.accts.reduce((s,a)=>s+a[k],0);
-    const hr=banner(ws,7,'Account Summary','One row per Account # · Lotto Pro + Lotto Lux + Destiny Lotto = Combined PO',
+    const tp=k=>E.accts.reduce((s,a)=>s+a[k],0);
+    const hr=banner(ws,7,'Account Summary',sub('One row per Account # · Lotto Pro + Lotto Lux + Destiny Lotto = Combined PO'),
       [['Lotto Pro',money(tp('Pro')),PC.Pro.c,CUR],['Lotto Lux',money(tp('Lux')),PC.Lux.c,CUR],['Destiny Lotto',money(tp('Dest')),PC.Dest.c,CUR],['Total Combined PO',money(totalAll),INK,CUR]]);
     header(ws,hr,cols,[INK,PC.Pro.c,PC.Lux.c,PC.Dest.c,INK,INK,INK]);
-    const accts=[...C.accts].sort((a,b)=>b.junto-a.junto||a.acct.localeCompare(b.acct));
+    const accts=[...E.accts].sort((a,b)=>b.junto-a.junto||a.acct.localeCompare(b.acct));
     accts.forEach((a,idx)=>{
-      const row=ws.addRow([a.acct,money(a.Pro),money(a.Lux),money(a.Dest),money(a.junto),a.tickets,a.alert?'⚠ ALERT +$100K · '+a.alertPlats.map(p=>PNAME[p]).join(', '):(a.plats.length>1?`${a.plats.length} platforms`:'No alert')]); row.height=22;
-      const base=a.alert?RED_BG:(idx%2?'FFF6F4FC':WHITE);
+      const flags=['crit','win','dest'].filter(k=>a[k]).map(k=>LV[k].label).join(' · ');
+      const row=ws.addRow([a.acct,money(a.Pro),money(a.Lux),money(a.Dest),money(a.junto),a.draws.length,flags||(a.plats.length>1?`${a.plats.length} platforms`:'No alert')]); row.height=22;
+      const lv=a.alert?LV[a.level]:null, base=lv?lv.bg:(idx%2?'FFF6F4FC':WHITE);
       row.eachCell({includeEmpty:true},(c,i)=>{ c.fill=fill(base); c.border={bottom:line('FFEAE8F3')};
         c.alignment={vertical:'middle',indent:1,horizontal:(i>=2&&i<=6)?'right':'left'};
-        c.font={name:(i===1||(i>=2&&i<=6))?'Consolas':'Calibri',size:11,color:{argb:a.alert?RED_INK:INK},bold:i===1||i===5||a.alert};
-        if(i>=2&&i<=5){c.numFmt=CURZ;} });
-      [['Pro',2],['Lux',3],['Dest',4]].forEach(([k,i])=>{ if(!a.alert&&a[k]>0){ row.getCell(i).font={name:'Consolas',size:11,bold:true,color:{argb:PC[k].c}}; } else if(!a[k]) row.getCell(i).font={name:'Consolas',size:11,color:{argb:'FFB9B6CE'}}; });
-      row.getCell(1).border={bottom:line('FFEAE8F3'),left:{style:'thick',color:{argb:a.alert?RED:INDIGO}}};
-      if(!a.alert) row.getCell(7).font={name:'Calibri',size:10.5,color:{argb:MUTE}};
+        c.font={name:(i===1||(i>=2&&i<=6))?'Consolas':'Calibri',size:11,color:{argb:lv?lv.ink:INK},bold:i===1||i===5||!!lv};
+        if(i>=2&&i<=5) c.numFmt=CURZ; });
+      if(!lv) [['Pro',2],['Lux',3],['Dest',4]].forEach(([k,i])=>{ row.getCell(i).font= a[k]>0?{name:'Consolas',size:11,bold:true,color:{argb:PC[k].c}}:{name:'Consolas',size:11,color:{argb:'FFB9B6CE'}}; });
+      row.getCell(1).border={bottom:line('FFEAE8F3'),left:{style:'thick',color:{argb:lv?lv.bar:INDIGO}}};
+      if(!lv) row.getCell(7).font={name:'Calibri',size:10.5,color:{argb:MUTE}};
     });
     const last=ws.lastRow.number;
-    const tr=ws.addRow(['TOTAL',money(tp('Pro')),money(tp('Lux')),money(tp('Dest')),money(totalAll),C.rows.length,'']); tr.height=26;
+    const tr=ws.addRow(['TOTAL',money(tp('Pro')),money(tp('Lux')),money(tp('Dest')),money(totalAll),E.draws.length,'']); tr.height=26;
     tr.eachCell({includeEmpty:true},(c,i)=>{ c.fill=fill(INK); c.font={name:i===1?'Calibri':'Consolas',size:11.5,bold:true,color:{argb:WHITE}}; c.alignment={vertical:'middle',indent:1,horizontal:i>=2&&i<=6?'right':'left'}; if(i>=2&&i<=5)c.numFmt=CUR; });
     ws.autoFilter={from:{row:hr,column:1},to:{row:last,column:7}};
     ws.views=[{showGridLines:false,state:'frozen',ySplit:hr}]; page(ws); ws.pageSetup.printTitlesRow=`${hr}:${hr}`;
   }
 
-  /* ---------- HOJA 3: Alertas +100K ---------- */
+  /* ---------- SHEET 3: Alerts ---------- */
   {
-    const cols=[{h:'Account #',w:16},{h:'Platform',w:17},{h:'Draw',w:28},{h:'Draw Date',w:23},{h:'Ticket #',w:22},{h:'Separate PO',w:17,cur:1},{h:'Combined PO',w:17,cur:1}];
-    const ws=wb.addWorksheet('Alerts +100K',{properties:{tabColor:{argb:RED}}});
+    const cols=[{h:'Alert',w:24},{h:'Account #',w:15},{h:'Draw',w:24},{h:'Draw Date',w:14},{h:'Ticket #',w:32},{h:'Lotto Pro',w:15,cur:1},{h:'Lotto Lux',w:15,cur:1},{h:'Destiny Lotto',w:15,cur:1},{h:'Draw Total',w:16,cur:1},{h:'Combined PO',w:17,cur:1}];
+    const ws=wb.addWorksheet('Alerts',{properties:{tabColor:{argb:'FFD6143A'}}});
     setW(ws,cols);
-    const al=C.rows.filter(r=>r.alert).sort((a,b)=>b.junto-a.junto||a.acct.localeCompare(b.acct)||b.po-a.po);
-    const hr=banner(ws,7,'⚠ Critical Alerts +$100K','Customers who exceeded $100,000 on a single platform · escalate immediately',
-      [['Max Combined PO',al.length?money(Math.max(...al.map(r=>r.junto))):0,RED,CUR],['Cases',[...new Set(al.map(r=>r.acct+r.platform))].length,RED,'#,##0'],['Accounts',[...new Set(al.map(r=>r.acct))].length,RED,'#,##0'],['Tickets',al.length,RED,'#,##0']],RED);
-    header(ws,hr,cols,Array(7).fill(RED_INK));
-    if(!al.length){ ws.mergeCells(hr+1,1,hr+1,7); const c=ws.getCell(hr+1,1); c.value='✓ No cases: no customer exceeded $100,000 on a single platform.'; c.font={name:'Calibri',size:12,italic:true,color:{argb:'FF0B7F6E'}}; c.alignment={vertical:'middle',indent:1}; ws.getRow(hr+1).height=32; }
-    al.forEach(r=>{ const row=ws.addRow([r.acct,PNAME[r.platform],r.draw,r.date,r.ticket,money(r.po),money(r.junto)]); row.height=22;
-      row.eachCell({includeEmpty:true},(c,i)=>{ c.fill=fill(RED_BG); c.border={bottom:line('FFF3B8C2')}; c.alignment={vertical:'middle',indent:1,horizontal:i>=6?'right':'left'};
-        c.font={name:(i===1||i===5||i>=6)?'Consolas':'Calibri',size:11,bold:true,color:{argb:RED_INK}}; if(i>=6)c.numFmt=CUR; });
-      row.getCell(1).border={bottom:line('FFF3B8C2'),left:{style:'thick',color:{argb:RED}}}; });
-    if(al.length) ws.autoFilter={from:{row:hr,column:1},to:{row:ws.lastRow.number,column:7}};
+    const items=[]; for(const k of ['crit','win','dest']) E.draws.filter(d=>d[k]).sort((a,b)=>(k==='dest'?b.Dest-a.Dest:b.total-a.total)||a.acct.localeCompare(b.acct)).forEach(d=>items.push([k,d]));
+    const cnt=k=>items.filter(i=>i[0]===k).length;
+    const hr=banner(ws,10,'Alerts',sub('Critical +$100K · $30K+ congratulation calls · Destiny Lotto +$22,500 (per client, per draw)'),
+      [['Critical +$100K',cnt('crit'),'FFD6143A','#,##0'],['$30K+ wins',cnt('win'),'FFB07A00','#,##0'],['Destiny +$22.5K',cnt('dest'),'FF0B7F6E','#,##0'],['Max draw total',items.length?money(Math.max(...items.map(i=>i[1].total))):0,INK,CUR]],'FF8F0A20');
+    header(ws,hr,cols,Array(10).fill('FF3A1B2A'));
+    if(!items.length){ ws.mergeCells(hr+1,1,hr+1,10); const c=ws.getCell(hr+1,1); c.value='✓ No alerts for this report.'; c.font={name:'Calibri',size:12,italic:true,color:{argb:'FF0B7F6E'}}; c.alignment={vertical:'middle',indent:1}; ws.getRow(hr+1).height=32; }
+    items.forEach(([k,d])=>{ const lv=LV[k];
+      const row=ws.addRow([lv.label,d.acct,d.draw,d.day,tickets(d),money(d.Pro),money(d.Lux),money(d.Dest),money(d.total),money(d.junto)]); row.height=rowH(d.tickets.length);
+      row.eachCell({includeEmpty:true},(c,i)=>{ c.fill=fill(lv.bg); c.border={bottom:line('FFFFFFFF')}; c.alignment={vertical:'middle',indent:1,horizontal:i>=6?'right':'left',wrapText:i===5};
+        c.font={name:(i===2||i>=4)?'Consolas':'Calibri',size:11,bold:true,color:{argb:lv.ink}}; if(i>=6)c.numFmt=CURZ; });
+      row.getCell(1).border={bottom:line('FFFFFFFF'),left:{style:'thick',color:{argb:lv.bar}}}; });
+    if(items.length) ws.autoFilter={from:{row:hr,column:1},to:{row:ws.lastRow.number,column:10}};
     ws.views=[{showGridLines:false,state:'frozen',ySplit:hr}]; page(ws);
   }
 
@@ -650,6 +732,7 @@ let tt; function toast(m){const t=$('toast');t.textContent=m;t.classList.add('sh
 $('q').addEventListener('input',e=>{state.q=e.target.value;state.page=1;renderTable();});
 $('fAlert').onclick=()=>{state.onlyAlert=!state.onlyAlert;state.page=1;renderChips();renderTable();};
 $('fMulti').onclick=()=>{state.onlyMulti=!state.onlyMulti;state.page=1;renderChips();renderTable();};
+$('fSingle').onclick=()=>{state.onlySingle=!state.onlySingle;state.page=1;renderChips();renderTable();};
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
   state.view=b.dataset.view; state.sort={k:'junto',d:-1}; state.page=1;
   document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('on',x===b)); renderTable();});
@@ -658,7 +741,7 @@ $('sortSel').onchange=e=>{const k=e.target.value; state.sort={k,d:k==='acct'?1:-
 $('expAll').onclick=()=>{ const f=filtered(), all=f.slice(0,state.page*CPAGE); const allOpen=all.every(a=>openSet.has(a.acct));
   all.forEach(a=>allOpen?openSet.delete(a.acct):openSet.add(a.acct)); $('expAll').textContent=allOpen?'Expand all':'Collapse all'; renderTable(); };
 $('exportBtn').onclick=()=>exportXlsx().catch(e=>toast('Export error: '+e.message));
-$('resetBtn').onclick=()=>{ state.data={Pro:null,Lux:null,Dest:null}; $('msgs').innerHTML=''; buildZones(); render(); };
+$('resetBtn').onclick=()=>{ state.data={Pro:null,Lux:null,Dest:null}; state.plats.clear(); $('msgs').innerHTML=''; buildZones(); render(); };
 $('today').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 
 /* welcome */
