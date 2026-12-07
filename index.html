@@ -330,7 +330,11 @@ async function parseFile(file, pkey){
   for (let i=r+1;i<grid.length;i++){
     const g=grid[i]; if(!g || g.every(x=>x===null||x==='')) continue;
     total++;
-    const acct = cleanAcct(g[col.acct]); const po = toCents(g[col.prize]);
+    const acct = cleanAcct(g[col.acct]);
+    // summary rows such as "Totals" (the platform grand total) are not clients: never treat them as an account
+    const rawTk = col.ticket!==undefined ? String(g[col.ticket]??'').trim() : 'x', rawDt = col.date!==undefined ? String(g[col.date]??'').trim() : 'x';
+    if (/^(GRAND|SUB)?TOTALS?\b|^SUMMARY$/i.test(acct) || (!rawTk && !rawDt)) { total--; continue; }
+    const po = toCents(g[col.prize]);
     if (!acct || !isFinite(po) || po<=0){ skipped++; continue; }
     rows.push({ acct, platform:pkey,
       draw: col.draw!==undefined ? String(g[col.draw]??'').trim() : '',
@@ -355,7 +359,7 @@ function compute(sel){
   const rows=[]; for (const p of PLATFORMS) if (state.data[p.key] && (!sel || sel.has(p.key))) rows.push(...state.data[p.key].rows);
   const draws=new Map(), acc=new Map();
   for (const r of rows){
-    const day=r.date.slice(0,10), dn=baseDraw(r.draw)||'—', key=r.acct+'|'+day+'|'+dn.toLowerCase();
+    const day=r.date.slice(0,10), dn=baseDraw(r.draw)||'—', key=r.acct+'|'+day+'|'+dn.toLowerCase().replace(/\s+/g,'');
     let d=draws.get(key); if(!d){ d={acct:r.acct,draw:dn,day,dsort:sortDate(day),Pro:0,Lux:0,Dest:0,total:0,tickets:[]}; draws.set(key,d); }
     d[r.platform]+=r.po; d.total+=r.po; d.tickets.push({platform:r.platform,ticket:r.ticket,po:r.po});
     let a=acc.get(r.acct); if(!a){ a={acct:r.acct,Pro:0,Lux:0,Dest:0,junto:0,tickets:0,draws:[]}; acc.set(r.acct,a); }
