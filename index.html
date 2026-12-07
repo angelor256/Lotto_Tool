@@ -367,7 +367,7 @@ function compute(sel){
   }
   for (const d of draws.values()){
     d.tickets.sort((x,y)=>ORDER.indexOf(x.platform)-ORDER.indexOf(y.platform)||y.po-x.po);
-    d.crit = d.total>CRIT_C; d.win = !d.crit && d.total>=WIN_C; d.dest = d.Dest>DEST_C;
+    d.crit = d.total>=CRIT_C; d.win = !d.crit && d.total>=WIN_C; d.dest = d.Dest>DEST_C;
     d.level = d.crit?'crit':d.win?'win':d.dest?'dest':''; d.alert=!!d.level;
     const a=acc.get(d.acct); d.junto=a.junto; a.draws.push(d);
   }
@@ -386,7 +386,7 @@ function compute(sel){
 const BADGE = {crit:['🚨 $100K+','crit'], win:['★ $30K+','win'], dest:['◆ Destiny $22.5K+','dest']};
 const badges = d => ['crit','win','dest'].filter(k=>d[k]).map(k=>`<span class="bdg ${BADGE[k][1]}">${BADGE[k][0]}</span>`).join('');
 const ALERT_TYPES = [
-  {k:'crit',cls:'',   title:'CRITICAL ALERTS (+$100K)',            sub:'client won over $100,000 in a single draw — escalate immediately', tag:'🚨 CRITICAL ALERT +$100K'},
+  {k:'crit',cls:'',   title:'CRITICAL ALERTS (+$100K)',            sub:'client won $100,000 or more in a single draw — escalate immediately', tag:'🚨 CRITICAL ALERT +$100K'},
   {k:'win', cls:'gold',title:'$30K+ WINNERS — CONGRATULATION CALL', sub:'client won $30,000 or more in a single draw',                       tag:'🎉 $30K+ WIN — CONGRATULATION CALL'},
   {k:'dest',cls:'teal',title:'DESTINY LOTTO ALERT (+$22,500)',      sub:'client won over $22,500 on Destiny Lotto',                          tag:'⭐ DESTINY LOTTO +$22,500'},
 ];
@@ -492,7 +492,7 @@ function renderAlerts(){
           <div class="mt-1 overflow-auto" style="max-height:120px">${d.tickets.map(x=>`<div class="mono text-[12px] py-0.5">${esc(tkLine(x))}</div>`).join('')}</div>
           <button class="btn red mt-4 w-full" data-copy="${idx}">Copy alert data</button></div>`;}).join('')}</div></div></div>`;
   }
-  $('alerts').innerHTML = html ? `<div class="space-y-5">${html}</div>` : `<div class="hair px-5 py-3 text-[13px] flex items-center gap-3" style="color:var(--mute)"><span class="dot" style="background:var(--des);margin:0"></span>No alerts: no client won $30,000+ in a single draw, over ${usd(CRIT_C)}, or over ${usd(DEST_C)} on Destiny Lotto.</div>`;
+  $('alerts').innerHTML = html ? `<div class="space-y-5">${html}</div>` : `<div class="hair px-5 py-3 text-[13px] flex items-center gap-3" style="color:var(--mute)"><span class="dot" style="background:var(--des);margin:0"></span>No alerts: no client won $30,000+ in a single draw, ${usd(CRIT_C)} or more, or over ${usd(DEST_C)} on Destiny Lotto.</div>`;
   $('alerts').querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyText(window._alertTexts[b.dataset.copy]));
 }
 async function copyText(t){
